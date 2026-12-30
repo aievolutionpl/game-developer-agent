@@ -43,6 +43,9 @@ class PortableTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             dest = export("game-mechanics", tmp, True)
             self.assertTrue((dest / "scripts" / "kit.mjs").is_file())
+            dest = export("game-assets-3d", tmp, True)
+            self.assertTrue((dest / "scripts" / "forge.py").is_file() and (dest / "assets" / "stage.mjs").is_file())
+        self.assertNotIn("createServer", markdown("game-playtest"))
 
 
 class LanguageTests(unittest.TestCase):

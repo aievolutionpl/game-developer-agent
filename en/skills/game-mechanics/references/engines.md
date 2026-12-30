@@ -64,27 +64,30 @@ Carry over boundaries and parameter names, not syntax. Every port states its sta
    public sealed class JumpAssist
    {
        const double Never = double.NegativeInfinity, Eps = 1e-6;
-       readonly double coyoteMs, bufferMs;
-       double groundedAt = Never, pressedAt = Never;
+       readonly double coyoteMs, bufferMs, leaveMs;
+       double groundedAt = Never, pressedAt = Never, jumpedAt = Never;
        bool rising;
 
-       public JumpAssist(double coyoteMs = 100, double bufferMs = 100) { this.coyoteMs = coyoteMs; this.bufferMs = bufferMs; }
+       public JumpAssist(double coyoteMs = 100, double bufferMs = 100, double leaveMs = 150)
+       { this.coyoteMs = coyoteMs; this.bufferMs = bufferMs; this.leaveMs = leaveMs; }
 
        static bool Within(double elapsed, double size) =>
            elapsed >= -Eps && (System.Math.Abs(elapsed) < Eps || elapsed < size - Eps);
 
        public (bool jump, bool cut) Step(double now, bool grounded, bool pressed, bool held)
        {
-           if (grounded) { groundedAt = now; rising = false; }
+           // A ground cast still hits the floor for a few steps after takeoff. Ignore it until we have left.
+           if (!grounded || !Within(now - jumpedAt, leaveMs)) jumpedAt = Never;
+           if (grounded && jumpedAt == Never) { groundedAt = now; rising = false; }
            if (pressed) pressedAt = now;
            bool jump = Within(now - pressedAt, bufferMs) && Within(now - groundedAt, coyoteMs);
-           if (jump) { pressedAt = Never; groundedAt = Never; rising = true; }
+           if (jump) { pressedAt = Never; groundedAt = Never; jumpedAt = now; rising = true; }
            bool cut = rising && !held;
            if (cut) rising = false;
            return (jump, cut);
        }
 
-       public void Clear() { groundedAt = Never; pressedAt = Never; rising = false; }
+       public void Clear() { groundedAt = Never; pressedAt = Never; jumpedAt = Never; rising = false; }
    }
    ```
 

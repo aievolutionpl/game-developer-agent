@@ -114,15 +114,32 @@ Dobra odpowiedź rozróżni te dwa przypadki i pokaże, że jedno naciśnięcie 
 | „Mam pomysł na grę, od czego zacząć?” | [game-prototype](skills/game-prototype/SKILL.md) | jedną grywalną scenę z decyzją i ponowną próbą |
 | „Gra działa, ale nudzi” | [game-experience](skills/game-experience/SKILL.md) | diagnozę, trzy pomysły i test, który może je obalić |
 | „Napisz porządny skok, cios albo combo” | [game-mechanics](skills/game-mechanics/SKILL.md) | sprawdzony kod z ustawionymi granicami czasu |
-| „Model nie mieści się w drzwiach” | [game-assets-3d](skills/game-assets-3d/SKILL.md) | kontrolę skali, materiałów, kolizji i animacji |
+| „Gra wygląda jak zbiór szarych klocków” | [game-assets-3d](skills/game-assets-3d/SKILL.md) | darmowe modele i tekstury, własne rekwizyty z Blendera, realistyczne światło |
 | „Gra tnie przy wejściu do miasta” | [game-performance](skills/game-performance/SKILL.md) | pomiar i najdroższy element klatki |
-| „Czy ta poprawka coś zepsuła?” | [game-playtest](skills/game-playtest/SKILL.md) | powtarzalną próbę i raport z dowodami |
+| „Zagraj w to i popraw, co nie działa” | [game-playtest](skills/game-playtest/SKILL.md) | pętlę zbuduj, zagraj, popraw, ze zrzutami i raportem |
 
 Budujesz własnego agenta? Wskaż mu [AGENTS.md](AGENTS.md). Opisuje wybór skilla, uprawnienia i warunki ukończenia pracy.
+
+## Realistyczne modele, bez kupowania assetów
+
+<img src="docs/images/realism.webp" alt="Ten sam warsztat dwa razy. Po lewej szare bryły, po prawej skrzynie, beczki i regał z materiałami, światłem i cieniem." width="100%">
+
+Jedna scena w przeglądarce, po lewej same kształty, po prawej to, co dodaje skill. Beczki, regał, skrzynka na narzędzia, lampa, ściana i podłoga to darmowe skany z [Poly Haven](https://polyhaven.com), które agent sam znajduje i pobiera. Pomarańczową skrzynię zbudował w Blenderze [krótki przepis](skills/game-assets-3d/assets/reactor-crate.py).
+
+- **Pobiera legalnie.** Tylko licencja CC0. Autor i źródło trafiają do pliku z podziękowaniami.
+- **Mierzy każdy model.** Regał z tego obrazka miał w pliku 21 metrów wysokości. Narzędzie wykryło to i podało poprawną skalę.
+- **Buduje to, czego nie ma.** Farba odpryskuje na krawędziach, brud zbiera się w kątach, a wszystko mieści się w jednym lekkim materiale.
+- **Ogląda wynik.** Agent dostaje swój model z sześciu ujęć i poprawia go, dopóki pasuje do reszty.
+
+<img src="docs/images/model-sheet.webp" alt="Sześć ujęć tej samej skrzyni. Przód, tył, góra, zbliżenie, widok z odległości gry i sama bryła bez tekstur." width="100%">
+
+Pobieranie wymaga Node 22, a budowanie modeli darmowego [Blendera](https://www.blender.org/download/).
 
 ## Jak pracuje agent
 
 <img src="docs/images/workflow.svg" alt="Odtwórz problem, napisz test, który zawodzi, zmień jedną rzecz i pokaż dowód. Nieudana próba wraca do zmiany." width="100%">
+
+Agent nie kończy na tym, że kod się uruchamia. Otwiera grę, naciska przyciski, ogląda zrzuty, poprawia najgorszą rzecz i gra jeszcze raz.
 
 Test powstaje przed poprawką i musi najpierw zawieść. Po dwóch nieudanych próbach agent zatrzymuje się i mówi, co wykluczył, zamiast zgadywać dalej.
 

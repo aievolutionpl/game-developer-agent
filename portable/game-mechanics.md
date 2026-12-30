@@ -10,13 +10,14 @@ Weź sprawdzoną regułę zamiast pisać ją od zera. Większość błędów w m
 |---|---|---|---|
 | „Nacisnąłem skok i spadłem z krawędzi” | `createJump` | `coyoteMs` 100 | 90 ms działa, 110 ms nie działa |
 | „Nacisnąłem tuż przed lądowaniem i nic” | `createJump` | `bufferMs` 100 | 60 ms działa, 140 ms nie działa |
+| „Czasem gra nie widzi szybkiego naciśnięcia” | `createInput` | `sample` raz na krok | dotknięcie między dwoma krokami działa raz |
 | „Każdy skok jest tak samo wysoki” | `createJump` | `cutFactor` 0,5 | dotknięcie daje niższy szczyt niż przytrzymanie |
-| „Jeden cios zabiera całe życie” | `createAttack` | 60 / 90 / 180 ms | jedno trafienie na cel przy 30 i 120 Hz |
+| „Jeden cios zabiera całe życie” | `createAttack` | 60 / 90 / 180 ms | jedno trafienie na cel przy 30 i 120 Hz. Podaj `tickMs`, gdy gra nie działa w 120 Hz |
 | „Parowanie działa losowo” | `resolveContact` | `parryMs` 110 | jeden wynik na kontakt, obie granice |
 | „Atak nie wychodzi pod koniec poprzedniego” | `createBuffer` | 120 ms | polecenie odpala raz i wygasa |
-| „Wszyscy biją mnie naraz” | `createTokens` | 1 lub 2 miejsca | miejsce wraca po śmierci atakującego |
+| „Wszyscy biją mnie naraz” | `createTokens` | 1 lub 2 miejsca | miejsce wraca po śmierci. Atakujący ponawia `acquire` w każdym kroku, inaczej dzierżawa wygaśnie |
 | „Pocisk przelatuje przez ścianę” | `sweep` | cały odcinek ruchu | cienka ściana przy największej prędkości |
-| „Seria urywa się albo nie kończy” | `createCombo` | 2000 ms | 1999 ms przedłuża, 2000 ms zeruje |
+| „Seria urywa się albo nie kończy” | `createCombo` | 2000 ms | 1999 ms przedłuża, 2000 ms zeruje. Odrodzony wróg wymaga `forget` lub nowego id |
 | „Po porażce tracę nie to, co trzeba” | `createBank` | id transakcji | 40 zostaje, 60 po zapisie, nigdy 80 |
 | „Perfekcyjne trafienie nie jest uczciwe” | `timingGrade` | ±50 ms | ±50 tak, ±51 nie, `assist` poszerza |
 | „Nagroda nigdy nie wypada” | `createPity` | limit 10 | najgorsza seria kończy się na limicie |
@@ -124,27 +125,30 @@ Przenoś granice i nazwy parametrów, nie składnię. Status każdego portu jest
    public sealed class JumpAssist
    {
        const double Never = double.NegativeInfinity, Eps = 1e-6;
-       readonly double coyoteMs, bufferMs;
-       double groundedAt = Never, pressedAt = Never;
+       readonly double coyoteMs, bufferMs, leaveMs;
+       double groundedAt = Never, pressedAt = Never, jumpedAt = Never;
        bool rising;
 
-       public JumpAssist(double coyoteMs = 100, double bufferMs = 100) { this.coyoteMs = coyoteMs; this.bufferMs = bufferMs; }
+       public JumpAssist(double coyoteMs = 100, double bufferMs = 100, double leaveMs = 150)
+       { this.coyoteMs = coyoteMs; this.bufferMs = bufferMs; this.leaveMs = leaveMs; }
 
        static bool Within(double elapsed, double size) =>
            elapsed >= -Eps && (System.Math.Abs(elapsed) < Eps || elapsed < size - Eps);
 
        public (bool jump, bool cut) Step(double now, bool grounded, bool pressed, bool held)
        {
-           if (grounded) { groundedAt = now; rising = false; }
+           // A ground cast still hits the floor for a few steps after takeoff. Ignore it until we have left.
+           if (!grounded || !Within(now - jumpedAt, leaveMs)) jumpedAt = Never;
+           if (grounded && jumpedAt == Never) { groundedAt = now; rising = false; }
            if (pressed) pressedAt = now;
            bool jump = Within(now - pressedAt, bufferMs) && Within(now - groundedAt, coyoteMs);
-           if (jump) { pressedAt = Never; groundedAt = Never; rising = true; }
+           if (jump) { pressedAt = Never; groundedAt = Never; jumpedAt = now; rising = true; }
            bool cut = rising && !held;
            if (cut) rising = false;
            return (jump, cut);
        }
 
-       public void Clear() { groundedAt = Never; pressedAt = Never; rising = false; }
+       public void Clear() { groundedAt = Never; pressedAt = Never; jumpedAt = Never; rising = false; }
    }
    ```
 
@@ -333,6 +337,7 @@ Dwanaście podłączeń zestawu `kit.mjs`. Każdy przepis ma kolejność wywoła
 const EPS = 1e-6;
 const NEVER = -Infinity;
 const within = (elapsed, size) => elapsed >= -EPS && (Math.abs(elapsed) < EPS || elapsed < size - EPS);
+const isPlain = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
 // ---------------------------------------------------------------- time
@@ -352,7 +357,7 @@ export function createLoop({ hz = 120, update, render, maxSteps = 12 }) {
     frame(realMs) {
       let ran = 0;
       if (!paused) {
-        acc += clamp(realMs, 0, step * maxSteps);
+        acc += Number.isFinite(realMs) ? clamp(realMs, 0, step * maxSteps) : 0;
         while (acc >= step - EPS && !paused) {
           update({ tick, now: tick * step, dt: step });
           tick += 1; ran += 1; acc -= step;
@@ -380,28 +385,53 @@ export function createRng(seed = 1) {
   };
 }
 
+/**
+ * Collects key events between ticks. A tap that starts and ends between two ticks still
+ * counts as held for one tick, so a fast press is never lost.
+ */
+export function createInput() {
+  const down = new Set(), tapped = new Set();
+  return {
+    press(name) { if (!down.has(name)) tapped.add(name); down.add(name); },
+    release(name) { down.delete(name); },
+    /** Call once per simulation tick. Returns { name: true } for every active button. */
+    sample() {
+      const now = {};
+      for (const name of [...down, ...tapped]) now[name] = true;
+      tapped.clear();
+      return now;
+    },
+    /** Call on pause and on focus loss, or a key released elsewhere stays stuck. */
+    clear() { down.clear(); tapped.clear(); },
+  };
+}
+
 // ---------------------------------------------------------------- movement
 
 /**
  * Coyote time, jump buffer and variable height behind one decision.
  * Call once per tick with `grounded` from the last collision pass.
  * `jump` means set the takeoff speed. `cut` means multiply upward speed by cutFactor.
+ *
+ * Many engines still report ground for a few ticks after takeoff. That contact is ignored until
+ * the player has left the ground once, or until leaveMs passes, for example under a low ceiling.
  */
-export function createJump({ coyoteMs = 100, bufferMs = 100, variable = true, cutFactor = 0.5 } = {}) {
-  let groundedAt = NEVER, pressedAt = NEVER, rising = false;
+export function createJump({ coyoteMs = 100, bufferMs = 100, variable = true, cutFactor = 0.5, leaveMs = 150 } = {}) {
+  let groundedAt = NEVER, pressedAt = NEVER, jumpedAt = NEVER, rising = false;
   return {
     cutFactor,
     step({ now, grounded, pressed, held }) {
-      if (grounded) { groundedAt = now; rising = false; }
+      if (!grounded || !within(now - jumpedAt, leaveMs)) jumpedAt = NEVER;
+      if (grounded && jumpedAt === NEVER) { groundedAt = now; rising = false; }
       if (pressed) pressedAt = now;
       const jump = within(now - pressedAt, bufferMs) && within(now - groundedAt, coyoteMs);
-      if (jump) { pressedAt = NEVER; groundedAt = NEVER; rising = true; }
+      if (jump) { pressedAt = NEVER; groundedAt = NEVER; jumpedAt = now; rising = true; }
       const cut = variable && rising && !held;
       if (cut) rising = false;
       return { jump, cut };
     },
     /** Call on death, restart, cutscene or any loss of control. */
-    clear() { groundedAt = NEVER; pressedAt = NEVER; rising = false; },
+    clear() { groundedAt = NEVER; pressedAt = NEVER; jumpedAt = NEVER; rising = false; },
   };
 }
 
@@ -439,8 +469,13 @@ export function sweep(box, dx, dy, wall) {
 
 // ---------------------------------------------------------------- combat
 
-/** Startup, active, recovery. One hit per target per impulse, whatever the tick rate. */
-export function createAttack({ startupMs = 60, activeMs = 90, recoveryMs = 180, cancelMs = 90 } = {}) {
+/**
+ * Startup, active, recovery. One hit per target per impulse, whatever the tick rate.
+ * An active phase shorter than one tick could fall between two ticks and never hit, so it lasts
+ * at least tickMs. Pass the real length of your tick if the game does not run at 120 Hz.
+ */
+export function createAttack({ startupMs = 60, activeMs: wantedMs = 90, recoveryMs = 180, cancelMs = 90, tickMs = 1000 / 120 } = {}) {
+  const activeMs = Math.max(wantedMs, tickMs);
   let startedAt = NEVER;
   const hits = new Set();
   const total = startupMs + activeMs + recoveryMs;
@@ -477,7 +512,10 @@ export function resolveContact({ now, guardAt = NEVER, guarding = false, invulne
   return guarding ? 'block' : 'hit';
 }
 
-/** Limits how many enemies attack at once. The lease frees slots nobody released. */
+/**
+ * Limits how many enemies attack at once. The lease frees slots nobody released.
+ * An attacker keeps its slot by calling acquire again on every tick of the attack.
+ */
 export function createTokens({ max = 2, leaseMs = 3000 } = {}) {
   const held = new Map();
   const sweepOld = (now) => { for (const [id, until] of held) if (now >= until - EPS) held.delete(id); };
@@ -496,7 +534,10 @@ export function createTokens({ max = 2, leaseMs = 3000 } = {}) {
 
 // ---------------------------------------------------------------- score and risk
 
-/** Chain multiplier. Repeated event ids are ignored, so one pickup never counts twice. */
+/**
+ * Chain multiplier. Repeated event ids are ignored, so one pickup never counts twice.
+ * When something comes back, such as a respawned enemy, give it a new id or call forget(id).
+ */
 export function createCombo({ windowMs = 2000, max = 5 } = {}) {
   let count = 0, at = NEVER;
   const seen = new Set();
@@ -512,6 +553,7 @@ export function createCombo({ windowMs = 2000, max = 5 } = {}) {
     multiplier: (now) => (alive(now) ? count : 1),
     /** 1 right after a hit, 0 when the chain ends. Draw this, do not run a second timer. */
     remaining: (now) => (alive(now) ? clamp(1 - (now - at) / windowMs, 0, 1) : 0),
+    forget(id) { seen.delete(id); },
     clear() { count = 0; at = NEVER; seen.clear(); },
   };
 }
@@ -623,12 +665,21 @@ export function createGhost({ track, everyMs = 50 }) {
     /** Refuses a recording made on a different version of the level. */
     load(data) {
       if (data?.track !== track || !Array.isArray(data.samples)) return false;
+      if (!data.samples.every((s) => Array.isArray(s) && s.length === 3 && s.every(Number.isFinite))) return false;
       samples = data.samples.slice();
       return true;
     },
     clear() { samples = []; },
   };
 }
+
+/** Fills missing fields at every depth. Lists and values from the save win. */
+const withDefaults = (base, data) => {
+  if (!isPlain(base) || !isPlain(data)) return data === undefined ? structuredClone(base) : data;
+  const out = { ...data };
+  for (const key of Object.keys(base)) out[key] = withDefaults(base[key], data[key]);
+  return out;
+};
 
 /** Versioned saves. On failure you get a reason and the untouched text, so nothing is overwritten. */
 export function createSave({ version, migrations = {}, defaults = {} }) {
@@ -643,9 +694,9 @@ export function createSave({ version, migrations = {}, defaults = {} }) {
       let data = saved.data;
       for (let v = saved.version; v < version; v += 1) {
         if (!migrations[v]) return { ok: false, reason: `no migration from ${v}`, text };
-        data = migrations[v](data);
+        try { data = migrations[v](data); } catch (error) { return { ok: false, reason: `migration from ${v} failed`, error, text }; }
       }
-      return { ok: true, fresh: false, data: { ...structuredClone(defaults), ...data } };
+      return { ok: true, fresh: false, data: withDefaults(defaults, data) };
     },
   };
 }

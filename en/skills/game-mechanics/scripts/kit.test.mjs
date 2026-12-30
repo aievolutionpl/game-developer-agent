@@ -231,3 +231,69 @@ test('replay gives the same outcome at 30, 60 and 144 FPS', () => {
   deepEqual(results[1], results[2]);
   equal(results[0].jumps, 2);
 });
+
+test('ground reported after takeoff gives no double jump and keeps the short hop', () => {
+  const airborne = (lagTicks) => {
+    const j = kit.createJump();
+    j.step({ now: 0, grounded: true, pressed: true, held: true });
+    for (let i = 1; i <= lagTicks; i += 1) j.step({ now: i * 16, grounded: true, pressed: false, held: true });
+    return j;
+  };
+  equal(airborne(3).step({ now: 64, grounded: false, pressed: false, held: false }).cut, true);
+  equal(airborne(3).step({ now: 64, grounded: false, pressed: true, held: true }).jump, false);
+  equal(airborne(1).step({ now: 32, grounded: true, pressed: true, held: true }).jump, false);
+});
+
+test('a jump blocked by a low ceiling can be repeated, and landing restores the jump', () => {
+  const j = kit.createJump();
+  j.step({ now: 0, grounded: true, pressed: true, held: true });
+  equal(j.step({ now: 200, grounded: true, pressed: true, held: true }).jump, true);
+  j.step({ now: 208, grounded: false, pressed: false, held: true });
+  equal(j.step({ now: 260, grounded: true, pressed: true, held: true }).jump, true);
+});
+
+test('input keeps a tap that starts and ends between two ticks', () => {
+  const i = kit.createInput();
+  i.press('jump'); i.release('jump');
+  deepEqual([i.sample(), i.sample()], [{ jump: true }, {}]);
+  i.press('right');
+  deepEqual([i.sample(), i.sample()], [{ right: true }, { right: true }]);
+  i.clear();
+  deepEqual(i.sample(), {});
+});
+
+test('a very short active phase still lands once', () => {
+  const a = kit.createAttack({ startupMs: 20, activeMs: 5, recoveryMs: 50, tickMs: 1000 / 60 });
+  a.start(0);
+  let hits = 0;
+  for (let t = 0; t < 100; t += 1000 / 60) hits += a.hit('x', t);
+  equal(hits, 1);
+});
+
+test('an attacker that keeps asking keeps its slot', () => {
+  const t = kit.createTokens({ max: 1, leaseMs: 1000 });
+  for (let now = 0; now <= 1200; now += 100) equal(t.acquire('a', now), true);
+  equal(t.acquire('b', 1200), false);
+});
+
+test('a returning event counts again after forget', () => {
+  const c = kit.createCombo();
+  c.hit('drone', 0);
+  c.forget('drone');
+  equal(c.hit('drone', 9000), 1);
+});
+
+test('broken ghosts and frame times are refused quietly', () => {
+  equal(kit.createGhost({ track: 't' }).load({ track: 't', samples: [null] }), false);
+  const loop = kit.createLoop({ update() {} });
+  loop.frame(NaN); loop.frame(20);
+  equal(loop.tick, 2);
+});
+
+test('a failing migration returns the original text and nested options get defaults', () => {
+  const broken = kit.createSave({ version: 2, migrations: { 1: (d) => ({ n: d.a.b }) } });
+  const text = '{"version":1,"data":{}}', r = broken.read(text);
+  deepEqual([r.ok, r.reason, r.text], [false, 'migration from 1 failed', text]);
+  const s = kit.createSave({ version: 1, defaults: { options: { voice: 1, shake: 1 }, seen: [1] } });
+  deepEqual(s.read('{"version":1,"data":{"options":{"voice":0},"seen":[]}}').data, { options: { voice: 0, shake: 1 }, seen: [] });
+});

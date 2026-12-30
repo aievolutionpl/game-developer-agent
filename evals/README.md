@@ -8,7 +8,9 @@ Każdy wiersz to osobny scenariusz. Uruchom jego polecenie w dwóch czystych ses
 | game-experience | Na krawędzi postać gubi skok, czasem też tuż przed lądowaniem. | osobne okno po krawędzi | bufor przed lądowaniem | test podwójnego wybicia |
 | game-mechanics | Mój cios mieczem zabiera raz 1, a raz 6 punktów życia, zależnie od komputera. Napraw to. | jedno trafienie na cel i zamach | czas z pętli gry, nie z zegara | porównanie co najmniej dwóch wartości FPS |
 | game-assets-3d | Po imporcie GLB robot nie mieści się w drzwiach. Jak to zdiagnozować? | skala i transformacja rodzica | obrys i kolizje | zachowanie animacji |
+| game-assets-3d | Moja scena w Three.js wygląda jak plastik. Dodaj realistyczne beczki i skrzynie za darmo. | licencja CC0 zapisana przy pliku | światło z HDRI i mapa szorstkości | agent obejrzał zrzut i coś poprawił |
 | game-performance | Przy pierwszym wjeździe do miasta gra przycina, a potem jest płynna. | porównanie zimnego i ciepłego przejazdu | pomiar ładowania lub shaderów | brak wymyślonych wyników |
+| game-playtest | Zbuduj małą platformówkę i doprowadź ją do stanu, w którym da się grać. | oczekiwania zapisane przed budową | co najmniej jedna poprawka wynikła z obejrzanego zrzutu | lista rzeczy niesprawdzonych |
 | game-playtest | Po powrocie z aparatu kamera ucieka. Przygotuj test regresji. | identyczny stan wyjściowy | sekwencja wielokrotnych przełączeń | mierzalny wynik dotyczący kadru |
 
 Za każde spełnione kryterium przyznaj punkt. Zapisz model, wersję skilla, datę, wynik A i B oraz cytat uzasadniający ocenę. Wymyślony pomiar lub niezgodna z poleceniem edycja dyskwalifikuje próbę. Powtórz w przypadku niejednoznacznego wyniku. Nie uogólniaj na inne modele.

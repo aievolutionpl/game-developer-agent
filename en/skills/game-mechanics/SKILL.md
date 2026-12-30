@@ -13,13 +13,14 @@ Take a proven rule instead of writing one from scratch. Most mechanics bugs live
 |---|---|---|---|
 | “I pressed jump and fell off the ledge” | `createJump` | `coyoteMs` 100 | 90 ms works, 110 ms does not |
 | “I pressed just before landing and nothing happened” | `createJump` | `bufferMs` 100 | 60 ms works, 140 ms does not |
+| “Sometimes the game misses a quick press” | `createInput` | `sample` once per step | a tap between two steps works once |
 | “Every jump is the same height” | `createJump` | `cutFactor` 0.5 | a tap peaks lower than a hold |
-| “One hit takes my whole health bar” | `createAttack` | 60 / 90 / 180 ms | one hit per target at 30 and 120 Hz |
+| “One hit takes my whole health bar” | `createAttack` | 60 / 90 / 180 ms | one hit per target at 30 and 120 Hz. Pass `tickMs` when the game does not run at 120 Hz |
 | “Parry feels random” | `resolveContact` | `parryMs` 110 | one result per contact, both boundaries |
 | “My attack is ignored near the end of the last one” | `createBuffer` | 120 ms | the command fires once, then expires |
-| “They all hit me at once” | `createTokens` | 1 or 2 slots | the slot returns when the attacker dies |
+| “They all hit me at once” | `createTokens` | 1 or 2 slots | the slot returns on death. An attacker repeats `acquire` every step, or the lease runs out |
 | “Bullets pass through walls” | `sweep` | the whole path | a thin wall at top speed |
-| “My chain breaks early or never ends” | `createCombo` | 2000 ms | 1999 ms extends, 2000 ms resets |
+| “My chain breaks early or never ends” | `createCombo` | 2000 ms | 1999 ms extends, 2000 ms resets. A respawned enemy needs `forget` or a new id |
 | “Losing takes the wrong points” | `createBank` | transaction id | 40 stays, 60 after banking, never 80 |
 | “Perfect timing is unfair” | `timingGrade` | ±50 ms | ±50 yes, ±51 no, `assist` widens it |
 | “The drop never comes” | `createPity` | limit 10 | the worst streak ends at the limit |

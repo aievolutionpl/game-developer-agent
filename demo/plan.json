@@ -1,0 +1,11 @@
+{ "steps": [
+  { "do": "start" }, { "wait": 200 }, { "shot": "start" },
+  { "hold": ["right"], "ms": 700 },
+  { "expect": "state.x > 200", "why": "The robot runs right" }, { "shot": "running" },
+  { "tap": "jump", "ms": 200 },
+  { "expect": "state.y < 500", "why": "The robot leaves the ground" }, { "shot": "jumping" },
+  { "wait": 900 },
+  { "expect": "state.hp > 0", "why": "The opening does not kill a player who only jumps" },
+  { "repeat": 5, "steps": [{ "do": "start" }] },
+  { "expect": "state.pending === 0 && state.deaths === 0 && state.score === 0", "why": "Five restarts leave nothing behind" }
+] }

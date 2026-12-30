@@ -42,8 +42,13 @@ def markdown(name, lang="pl"):
     for text in [body] + [f"## {p.name}\n\n{p.read_text(encoding='utf8')}" for p in refs]:
         sections.append(re.sub(r'\[([^\]]+)\]\(([^)]+)\)', inline, text.strip()))
     for path in sorted((folder / "scripts").glob("*.mjs")):
-        if not path.name.endswith(".test.mjs"):  # a chat has no files, so the document carries the code
-            sections.append(f"## scripts/{path.name}\n\n```js\n{path.read_text(encoding='utf8').strip()}\n```")
+        code = path.read_text(encoding="utf8").strip()
+        if path.name.endswith(".test.mjs"):
+            continue
+        if code.startswith("#!"):  # a command line tool is no use in a chat
+            sections.append(f"## scripts/{path.name}\n\nThis tool runs on a computer. Get it from https://github.com/aievolutionpl/game-developer-agent.")
+        else:  # a chat has no files, so the document carries the code
+            sections.append(f"## scripts/{path.name}\n\n```js\n{code}\n```")
     return "\n\n".join(sections) + "\n"
 
 

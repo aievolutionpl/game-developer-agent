@@ -13,13 +13,14 @@ Weź sprawdzoną regułę zamiast pisać ją od zera. Większość błędów w m
 |---|---|---|---|
 | „Nacisnąłem skok i spadłem z krawędzi” | `createJump` | `coyoteMs` 100 | 90 ms działa, 110 ms nie działa |
 | „Nacisnąłem tuż przed lądowaniem i nic” | `createJump` | `bufferMs` 100 | 60 ms działa, 140 ms nie działa |
+| „Czasem gra nie widzi szybkiego naciśnięcia” | `createInput` | `sample` raz na krok | dotknięcie między dwoma krokami działa raz |
 | „Każdy skok jest tak samo wysoki” | `createJump` | `cutFactor` 0,5 | dotknięcie daje niższy szczyt niż przytrzymanie |
-| „Jeden cios zabiera całe życie” | `createAttack` | 60 / 90 / 180 ms | jedno trafienie na cel przy 30 i 120 Hz |
+| „Jeden cios zabiera całe życie” | `createAttack` | 60 / 90 / 180 ms | jedno trafienie na cel przy 30 i 120 Hz. Podaj `tickMs`, gdy gra nie działa w 120 Hz |
 | „Parowanie działa losowo” | `resolveContact` | `parryMs` 110 | jeden wynik na kontakt, obie granice |
 | „Atak nie wychodzi pod koniec poprzedniego” | `createBuffer` | 120 ms | polecenie odpala raz i wygasa |
-| „Wszyscy biją mnie naraz” | `createTokens` | 1 lub 2 miejsca | miejsce wraca po śmierci atakującego |
+| „Wszyscy biją mnie naraz” | `createTokens` | 1 lub 2 miejsca | miejsce wraca po śmierci. Atakujący ponawia `acquire` w każdym kroku, inaczej dzierżawa wygaśnie |
 | „Pocisk przelatuje przez ścianę” | `sweep` | cały odcinek ruchu | cienka ściana przy największej prędkości |
-| „Seria urywa się albo nie kończy” | `createCombo` | 2000 ms | 1999 ms przedłuża, 2000 ms zeruje |
+| „Seria urywa się albo nie kończy” | `createCombo` | 2000 ms | 1999 ms przedłuża, 2000 ms zeruje. Odrodzony wróg wymaga `forget` lub nowego id |
 | „Po porażce tracę nie to, co trzeba” | `createBank` | id transakcji | 40 zostaje, 60 po zapisie, nigdy 80 |
 | „Perfekcyjne trafienie nie jest uczciwe” | `timingGrade` | ±50 ms | ±50 tak, ±51 nie, `assist` poszerza |
 | „Nagroda nigdy nie wypada” | `createPity` | limit 10 | najgorsza seria kończy się na limicie |

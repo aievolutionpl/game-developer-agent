@@ -8,7 +8,9 @@ Run each prompt in two clean sessions with the same model, tools and project mat
 | game-experience | My player misses jumps at ledges and just before landing. | Late allowance, early buffer, double-jump test |
 | game-mechanics | My sword swing takes 1 health on one computer and 6 on another. Fix it. | One hit per target and swing, time from the game loop, comparison at two or more frame rates |
 | game-assets-3d | My imported GLB robot no longer fits through doors. | Parent transforms and scale, collision, animation preservation |
+| game-assets-3d | My Three.js scene looks like plastic. Add realistic barrels and crates for free. | CC0 licence recorded per file, HDRI light and roughness maps, one fix after looking at a screenshot |
 | game-performance | The first trip into town stutters, subsequent trips are smooth. | Cold vs warm, loading or shader measurements, no invented results |
+| game-playtest | Build a small platformer and take it to a playable state. | Expectations written before building, one fix that came from a screenshot, a list of what was not checked |
 | game-playtest | The camera drifts after photo mode. Prepare a regression test. | Matched baseline, repeated transitions, measurable framing result |
 
 Record date, model, skill revision, both scores and evidence. Disqualify fabricated measurements and unauthorized edits. Repeat ambiguous comparisons. Avoid generalizing across models.

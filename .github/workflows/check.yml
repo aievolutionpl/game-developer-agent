@@ -17,3 +17,4 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: node --test
       - run: pwsh -NoProfile -File tests/jump_assist.ps1
+      - run: node skills/game-playtest/scripts/play.mjs . --page demo/ --plan demo/plan.json

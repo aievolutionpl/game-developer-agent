@@ -22,9 +22,9 @@ Publikacja, płatne usługi, usuwanie plików i zmiana silnika wymagają osobnej
 | Gra działa, ale nudzi, myli lub męczy | [game-experience](skills/game-experience/SKILL.md) |
 | Trzeba napisać lub naprawić konkretną regułę, np. skok, cios, serię, kamerę, zapis | [game-mechanics](skills/game-mechanics/SKILL.md) |
 | Gra zachowuje się inaczej na innym monitorze | [game-mechanics](skills/game-mechanics/SKILL.md) |
-| Model ma złą skalę, materiał, kolizję lub animację | [game-assets-3d](skills/game-assets-3d/SKILL.md) |
+| Potrzebne są modele, tekstury lub niebo, scena wygląda sztucznie albo model ma złą skalę, kolizję lub animację | [game-assets-3d](skills/game-assets-3d/SKILL.md) |
 | Gra przycina, długo się wczytuje, zajmuje coraz więcej pamięci | [game-performance](skills/game-performance/SKILL.md) |
-| Trzeba odtworzyć błąd albo potwierdzić poprawkę | [game-playtest](skills/game-playtest/SKILL.md) |
+| Gra powstała lub się zmieniła i trzeba w nią zagrać, odtworzyć błąd albo potwierdzić poprawkę | [game-playtest](skills/game-playtest/SKILL.md) |
 
 Przy kilku objawach zacznij od tego, który odbiera graczowi kontrolę. Kolejność to sterowanie, kamera, czytelność, restart, a dopiero potem nowa zawartość.
 
@@ -36,7 +36,7 @@ Przy poprawce w kodzie zwykle wystarczą dwa skille. Jeden z tabeli, a na końcu
 2. **Odtwórz problem.** Zapisz wejścia i wynik. Jeśli nie umiesz go odtworzyć, powiedz to, zanim cokolwiek zmienisz.
 3. **Napisz test, który zawodzi.** Najmniejszy, jaki rozstrzyga sprawę.
 4. **Zmień jedną rzecz.** Zachowaj silnik, sterowanie, ustawienia i format zapisu.
-5. **Sprawdź wynik i sąsiedztwo.** Ten sam test, potem restart, pauza i utrata fokusu.
+5. **Zagraj i obejrzyj.** Ten sam test, potem restart, pauza i utrata fokusu. W grze przeglądarkowej użyj `play.mjs` z game-playtest i otwórz zrzuty.
 6. **Po dwóch nieudanych próbach zatrzymaj się.** Cofnij własne zmiany, opisz, co wykluczyłeś, i zaproponuj następny pomiar. Kolejna próba na ślepo zwykle ukrywa przyczynę.
 
 ## 4. Skończone znaczy
@@ -57,6 +57,8 @@ Zacznij od jednego zdania, co się zmieniło dla gracza. Potem jak to uruchomić
 
 - [Zestaw mechanik](skills/game-mechanics/scripts/kit.mjs) z testami. Uruchom `node --test`.
 - [Gra Fabryka](demo/index.html), działający przykład. Uruchom `python3 -m http.server 8000` i otwórz `http://localhost:8000/demo/`.
+- [Próba w przeglądarce](skills/game-playtest/scripts/play.mjs). Gra według planu, sprawdza stan i robi zrzuty.
+- [Darmowe assety](skills/game-assets-3d/scripts/assets.mjs), [kuźnia modeli](skills/game-assets-3d/scripts/forge.py) i [kontroler modeli](skills/game-assets-3d/scripts/inspect-model.mjs).
 - [Analizator klatek](tools/frames.py) dla par CSV. Dane w `examples` są syntetyczne.
 - [Eksport skilli](docs/compatibility.md) do innego projektu lub pliku.
 

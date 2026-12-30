@@ -2,7 +2,7 @@ import { createGame, FACTORY, DEFAULTS } from './sim.mjs';
 import { createBot } from './bot.mjs';
 import { createExperiment, EXPERIMENTS } from './lab.mjs';
 import { createCamera, createFx, drawHud, drawPanel, drawWorld } from './view.mjs';
-import { createGhost, createLoop, createSave } from '../skills/game-mechanics/scripts/kit.mjs';
+import { createGhost, createInput, createLoop, createSave } from '../skills/game-mechanics/scripts/kit.mjs';
 import { createAudio } from './audio.mjs';
 
 const TEXT = {
@@ -74,7 +74,7 @@ let lang = query.get('lang') ?? (navigator.language?.startsWith('pl') ? 'pl' : '
 if (!TEXT[lang]) lang = 'en';
 let mode = 'play', screen = 'start';
 const rules = { ...DEFAULTS, lookAhead: true, shake: !reduced, sound: true };
-const held = {};
+const pad = createInput();
 let game, fx, camera, bot = null, ghost, rival, exp, labFx, rest = 0, labId = 'coyote';
 const audio = createAudio(() => rules.sound && !capture);
 
@@ -105,7 +105,7 @@ const loop = createLoop({
       return;
     }
     if (screen !== 'live') return;
-    game.step(bot ? bot(game) : held, { dt });
+    game.step(bot ? bot(game) : pad.sample(), { dt });
     if (game.status === 'play') ghost.record(game.elapsed, game.player.x, game.player.y);
     fx.take(game.drain()); fx.step(dt, game.now);
     if (game.status === 'won' && !bot && (rest += dt) > 900) finish();
@@ -145,7 +145,7 @@ function show(big, msg, go) {
 }
 function live() { $('#over').hidden = true; screen = 'live'; rest = 0; audio.wake(); canvas.focus({ preventScroll: true }); }
 function restart() { reset(); live(); }
-function clearInput() { for (const k of Object.keys(held)) held[k] = false; }
+const clearInput = () => pad.clear();
 function pause() { if (mode === 'play' && screen === 'live') { clearInput(); screen = 'paused'; show(t().paused, '', t().back); } }
 
 function setMode(next) {
@@ -196,13 +196,13 @@ addEventListener('keydown', (e) => {
   if (e.code === 'Escape' || e.code === 'KeyP') { if (screen === 'paused') live(); else pause(); return; }
   if (e.code === 'KeyR' && screen !== 'start') { restart(); return; }
   if (screen !== 'live' || !KEYS[e.code] || e.target.closest?.('button, input')) return;
-  held[KEYS[e.code]] = true; e.preventDefault();
+  pad.press(KEYS[e.code]); e.preventDefault();
 });
-addEventListener('keyup', (e) => { if (KEYS[e.code]) held[KEYS[e.code]] = false; });
+addEventListener('keyup', (e) => { if (KEYS[e.code]) pad.release(KEYS[e.code]); });
 addEventListener('blur', pause);
 document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 for (const b of document.querySelectorAll('[data-key]')) {
-  const set = (v) => (e) => { e.preventDefault(); held[b.dataset.key] = v; };
+  const set = (on) => (e) => { e.preventDefault(); if (on) pad.press(b.dataset.key); else pad.release(b.dataset.key); };
   b.addEventListener('pointerdown', set(true));
   for (const type of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(type, set(false));
 }
@@ -218,7 +218,7 @@ if (EXPERIMENTS.some((e) => e.id === query.get('lab'))) { labId = query.get('lab
 /** Test hook described in the game-playtest skill. Read state, send input, advance time by hand. */
 window.__game = {
   state: () => (mode === 'lab' ? { lab: labId, passed: exp.pair.map(exp.passed), done: exp.done } : { screen, ...game.snapshot() }),
-  input: (keys) => Object.assign(held, keys),
+  input: (keys) => { for (const [k, on] of Object.entries(keys)) if (on) pad.press(k); else pad.release(k); },
   start: restart,
   autoplay(route = 'high') { restart(); rival = null; bot = createBot(route); },
   lab(id) { labId = id; setMode('lab'); },

@@ -114,15 +114,32 @@ A good answer separates those two cases and shows that one press never gives two
 | “I have a game idea, where do I start?” | [game-prototype](en/skills/game-prototype/SKILL.md) | one playable scene with a decision and a retry |
 | “The game works but it is boring” | [game-experience](en/skills/game-experience/SKILL.md) | a diagnosis, three ideas and a test that could rule them out |
 | “Write a proper jump, attack or combo” | [game-mechanics](en/skills/game-mechanics/SKILL.md) | proven code with timing boundaries settled |
-| “The model does not fit through the door” | [game-assets-3d](en/skills/game-assets-3d/SKILL.md) | scale, material, collision and animation checks |
+| “My game looks like a pile of grey boxes” | [game-assets-3d](en/skills/game-assets-3d/SKILL.md) | free models and textures, your own props from Blender, realistic light |
 | “It stutters when I enter the city” | [game-performance](en/skills/game-performance/SKILL.md) | a measurement and the most expensive part of the frame |
-| “Did this fix break anything?” | [game-playtest](en/skills/game-playtest/SKILL.md) | a repeatable run and a report with evidence |
+| “Play it and fix what does not work” | [game-playtest](en/skills/game-playtest/SKILL.md) | a build, play, fix loop with screenshots and a report |
 
 Building your own agent? Point it at [AGENTS.en.md](AGENTS.en.md). It covers skill choice, permissions and when work counts as done.
+
+## Realistic models without buying assets
+
+<img src="docs/images/realism.webp" alt="The same workshop twice. Grey shapes on the left, crates, barrels and a shelf with materials, light and shadow on the right." width="100%">
+
+One scene in a browser, bare shapes on the left, what the skill adds on the right. The barrels, shelf, toolbox, lamp, wall and floor are free scans from [Poly Haven](https://polyhaven.com) that the agent finds and downloads by itself. The orange crate was built in Blender by [a short recipe](en/skills/game-assets-3d/assets/reactor-crate.py).
+
+- **Downloads legally.** CC0 only. Author and source go into a credits file.
+- **Measures every model.** The shelf in this picture was 21 metres tall in its file. The tool noticed and gave the right scale.
+- **Builds what does not exist.** Paint chips on edges, dirt gathers in corners, and everything fits into one light material.
+- **Looks at the result.** The agent sees its model from six views and improves it until it fits the rest.
+
+<img src="docs/images/model-sheet.webp" alt="Six views of the same crate. Front, back, top, close up, from game distance and the bare shape without textures." width="100%">
+
+Downloading needs Node 22, and building models needs the free [Blender](https://www.blender.org/download/).
 
 ## How the agent works
 
 <img src="docs/images/workflow-en.svg" alt="Reproduce the problem, write a failing test, change one thing and show proof. A failed attempt returns to the change." width="100%">
+
+The agent does not stop when the code runs. It opens the game, presses buttons, looks at screenshots, fixes the worst thing and plays again.
 
 The test comes before the fix and has to fail first. After two failed attempts the agent stops and says what it ruled out instead of guessing on.
 

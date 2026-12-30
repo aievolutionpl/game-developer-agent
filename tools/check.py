@@ -48,9 +48,13 @@ for path in catalogs:
     total += len(numbers)
     skill = (path.parents[1] / 'SKILL.md').read_text(encoding='utf8')
     check(f'references/{path.name}' in skill, f'Unlinked: {path}')
-for name in {p.name for p in (root / 'skills').glob('*/scripts/*')}:
-    copies = {p.read_bytes() for p in root.glob(f'**/skills/*/scripts/{name}')}
-    check(len(copies) == 1, f'Copies of {name} differ between languages')
+def bundled(base):
+    return {p.relative_to(base).as_posix(): p for d in ('scripts', 'assets') for p in base.glob(f'*/{d}/**/*')
+            if p.is_file() and '__pycache__' not in p.parts}
+polish, english = bundled(root / 'skills'), bundled(root / 'en/skills')
+for name in sorted(polish.keys() | english.keys()):
+    same = name in polish and name in english and polish[name].read_bytes() == english[name].read_bytes()
+    check(same, f'Copies of {name} differ between languages')
 if errors:
     raise SystemExit('\n'.join(errors))
 print(f'OK: {len(skills)} localized skills, {len(catalogs)} catalogs, {total} entries across both languages, local links and eval coverage')
