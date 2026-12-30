@@ -2,7 +2,7 @@
 
 Licencje sprawdzono 30 grudnia 2026. Przed wydaniem gry sprawdź je jeszcze raz na stronie konkretnego pliku.
 
-1. **[Poly Haven](https://polyhaven.com/license)**. Skanowane modele, tekstury i nieba, wszystko CC0. Obsługuje je `assets.mjs`. API jest darmowe także komercyjnie, wymaga nazwy programu w nagłówku i widocznej informacji, że assety pochodzą z Poly Haven, jeśli gra lub narzędzie łączy się z nim na żywo. Pobrane pliki nie wymagają podpisu.
+1. **[Poly Haven](https://polyhaven.com/license)**. Modele, tekstury i nieba, wszystko CC0. Obsługuje je `assets.mjs`. API jest darmowe także komercyjnie, wymaga nazwy programu w nagłówku i widocznej informacji, że assety pochodzą z Poly Haven, jeśli gra lub narzędzie łączy się z nim na żywo. Pobrane pliki nie wymagają podpisu.
 2. **[ambientCG](https://docs.ambientcg.com/license/)**. Duża biblioteka materiałów i nieb, CC0. Obsługuje je `assets.mjs`. Modele, które tam są, pobierz ręcznie.
 3. **[Kenney](https://kenney.nl/support)**. Proste, spójne zestawy, ikony i dźwięki, CC0. Dobre do prototypu i gier stylizowanych, nie do realizmu.
 4. **[Quaternius](https://quaternius.com/faq.html)**. Stylizowane zestawy, także z animowanymi postaciami. Zależnie od zestawu CC0 albo własna licencja QAL, która pozwala na gry komercyjne i zabrania odsprzedaży samych plików.

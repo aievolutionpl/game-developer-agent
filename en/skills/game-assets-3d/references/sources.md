@@ -2,7 +2,7 @@
 
 Licences were checked on 30 December 2026. Check them again on the page of the exact file before you ship.
 
-1. **[Poly Haven](https://polyhaven.com/license)**. Scanned models, textures and skies, all CC0. Supported by `assets.mjs`. The API is free for commercial use too. It needs a program name in the header, and a visible note that assets come from Poly Haven if your game or tool talks to it live. Downloaded files need no credit.
+1. **[Poly Haven](https://polyhaven.com/license)**. Models, textures and skies, all CC0. Supported by `assets.mjs`. The API is free for commercial use too. It needs a program name in the header, and a visible note that assets come from Poly Haven if your game or tool talks to it live. Downloaded files need no credit.
 2. **[ambientCG](https://docs.ambientcg.com/license/)**. A large library of materials and skies, CC0. Supported by `assets.mjs`. Download its models by hand.
 3. **[Kenney](https://kenney.nl/support)**. Simple, consistent kits, icons and sounds, CC0. Good for prototypes and stylised games, not for realism.
 4. **[Quaternius](https://quaternius.com/faq.html)**. Stylised kits, some with animated characters. Depending on the kit CC0 or its own QAL licence, which allows commercial games and forbids reselling the files themselves.
