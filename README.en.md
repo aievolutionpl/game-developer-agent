@@ -277,4 +277,6 @@ python3 -m unittest discover -s tests
 
 ---
 
+Free under the [MIT license](LICENSE). Use it, change it and sell your games, just keep the copyright notice in copies of this code.
+
 [Six worlds](en/worlds.md) · [Example level design](en/factory.md) · [Evaluation scenarios](en/evals.md) · [Contributing](en/contributing.md) · [Polski](README.md)

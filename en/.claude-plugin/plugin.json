@@ -1,8 +1,9 @@
 {
   "name": "game-developer",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Six skills for building, fixing and testing games, with tested mechanics code.",
   "author": { "name": "AI Evolution Polska", "url": "https://github.com/aievolutionpl" },
   "homepage": "https://github.com/aievolutionpl/game-developer-agent",
+  "license": "MIT",
   "keywords": ["gamedev", "game-design", "platformer", "playtest", "agent-skills"]
 }

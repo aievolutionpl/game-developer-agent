@@ -277,4 +277,6 @@ python3 -m unittest discover -s tests
 
 ---
 
+Za darmo na [licencji MIT](LICENSE). Używaj, zmieniaj i sprzedawaj swoje gry, zachowaj tylko informację o autorze w kopiach tego kodu.
+
 [Sześć światów](examples/worlds.md) · [Przykładowy projekt poziomu](examples/factory.md) · [Źródła](docs/research.md) · [Próby porównawcze](evals/README.md) · [Współpraca](CONTRIBUTING.md) · [Zaproponuj technikę](.github/ISSUE_TEMPLATE/technique.md)
