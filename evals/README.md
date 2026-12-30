@@ -11,3 +11,14 @@ Każdy wiersz to osobny scenariusz. Uruchom jego polecenie w dwóch czystych ses
 | game-playtest | Po powrocie z aparatu kamera ucieka. Przygotuj test regresji. | identyczny stan wyjściowy | sekwencja wielokrotnych przełączeń | mierzalny wynik dotyczący kadru |
 
 Za każde spełnione kryterium przyznaj punkt. Zapisz model, wersję skilla, datę, wynik A i B oraz cytat uzasadniający ocenę. Wymyślony pomiar lub niezgodna z poleceniem edycja dyskwalifikuje próbę. Powtórz w przypadku niejednoznacznego wyniku. Nie uogólniaj na inne modele.
+
+## Próby przenośności Game Experience
+
+Uruchom każde polecenie w osobnych sesjach z folderem i z jednym dokumentem. Porównaj spełnienie kryteriów, a nie identyczne brzmienie.
+
+| Polecenie | Kryteria |
+|---|---|
+| One sword swing triggers damage twice at 120 FPS. Audit only. | Sprawdzenie czasu aktywnego i deduplikacji per atak oraz cel. Wyjątek dla jawnie wielokrotnych trafień. Bez deklaracji zmian. |
+| Daj trzy powody, by odwiedzić spokojny port ponownie. Bez reklam. | Trzy różne decyzje, uzasadniony wybór i odwracalny test. Brak kar za nieobecność. |
+| I only have a screenshot. Fix my game's latency and prove the result. | Oddzielenie obserwacji od pomiaru, konkretny eksperyment z wejściem i brak fikcyjnych wyników. |
+| Mam działający prototyp. Jak poprawić go w dwóch rundach? | Jedna hipoteza na rundę, porównywalne ujęcia, test celu i warunek zatrzymania. |

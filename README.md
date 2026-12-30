@@ -1,10 +1,18 @@
 # Game Developer Agent
 
-**5 skilli dla agentów AI budujących gry 2D i 3D · 60 porad · testy lokalne**
+**5 skilli dla agentów AI budujących gry 2D i 3D · 100 wpisów projektowych i 8 procedur · testy lokalne**
 
 Od pierwszej grywalnej sceny po diagnozę przycięć. Daj agentowi ten katalog oraz dostęp do kodu gry. Agent dobierze procedurę do problemu, wprowadzi zmianę w projekcie i opisze, co udało się sprawdzić.
 
 [Instrukcja dla agenta](AGENTS.md) · [Przykład Jersey 3D](examples/jersey.md) · [Źródła i decyzje](docs/research.md) · [Zgłoś poradę](CONTRIBUTING.md)
+
+## Wybierz sposób użycia
+
+**[Game Experience do wklejenia w czacie](portable/game-experience.md)** · [Import do agenta](docs/compatibility.md) · [Testy porównawcze](evals/README.md)
+
+**English quick start.** Attach the standalone Markdown file or point your agent at the complete skill folder. The instructions are primarily in Polish. Ask a multilingual agent to reply in your language.
+
+> Use Game Experience. Suggest three distinct improvements to my game. Compare the player decision, implementation cost and main risk. Pick one and design a small test that could prove it wrong. Do not edit files.
 
 ## Start w jednej minucie
 
@@ -35,6 +43,12 @@ Repozytorium dostarcza instrukcje i narzędzia. Uruchamiasz je w swoim agencie i
 | [Projektowanie gry](skills/game-experience/references/mechaniki.md) | [Game feel](skills/game-experience/references/game-feel.md) | [Realizm 3D](skills/game-experience/references/realizm-3d.md) |
 |---|---|---|
 | Ryzyko i nagroda, sekrety, progresja, powrót po porażce | Buforowanie wejścia, reakcja kamery, kolizje, dźwięk | Głębia wody, mokry asfalt, mgła, szkło i oświetlenie |
+
+| Dodatkowy katalog | Zastosowanie |
+|---|---|
+| [Walka • 20](skills/game-experience/references/combat.md) | Kontakt, obrona, odrzut, okna czasowe i ograniczenie efektów |
+| [Progresja • 20](skills/game-experience/references/progression.md) | Kolekcje, dobrowolne powroty i uczciwe wyzwania |
+| [Praca agenta • 8](skills/game-experience/references/iteration.md) | Prototyp, analiza obrazu, iteracja, recenzja i demo |
 
 Najpierw sprawdź jeden objaw. Na przykład płaska woda w porcie może wymagać korekty widoczności dna. Dodawanie kosztownych odbić przed takim testem utrudni ustalenie, co poprawiło obraz.
 
@@ -71,6 +85,6 @@ python3 tools/check.py
 python3 -m unittest discover -s tests -v
 ```
 
-Pierwsze polecenie kontroluje katalogi, odnośniki i zestaw scenariuszy. Drugie sprawdza obliczenia oraz obsługę błędów. [Ocena odpowiedzi agenta](evals/README.md) wymaga osobnej próby z wybranym modelem.
+Pierwsze polecenie kontroluje katalogi, odnośniki i zestaw scenariuszy. Drugie sprawdza obliczenia, obsługę błędów, eksport oraz aktualność wersji do czatu. [Ocena odpowiedzi agenta](evals/README.md) wymaga osobnej próby z wybranym modelem.
 
 Nową technikę dodaj przez [szablon zgłoszenia](.github/ISSUE_TEMPLATE/technique.md). Dołącz źródło, objaw i sposób sprawdzenia rezultatu. [Zasady rozwoju biblioteki](CONTRIBUTING.md) wyjaśniają, kiedy oznaczyć rozwiązanie jako sprawdzone.

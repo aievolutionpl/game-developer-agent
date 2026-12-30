@@ -18,3 +18,13 @@ Przegląd źródeł z 30 grudnia 2026 r. Poniższe decyzje dotyczą tej bibliote
 1. **Scena wzorcowa portu.** Po potwierdzeniu silnika przygotuj mały projekt z jednym modelem, schodami, wodą i zapisaną trasą kamery. Warunek ukończenia to powtarzalny start z tego samego stanu.
 2. **Testy silnikowe.** Dla przeglądarki dodaj kontrolowane kroki symulacji i zrzut stanu, dla gry natywnej użyj narzędzi jej silnika. Warunek to wykrycie celowo wprowadzonego błędu kamery.
 3. **Streaming świata.** Rozszerz dopiero po zebraniu pomiarów przekroczenia granicy sektora i powrotu. Sprawdź, czy pamięć po kilku cyklach stabilizuje się i czy obiekty zachowują identyfikatory.
+
+## Trzy kolejne zestawy inspiracji
+
+| Źródło | Co przejęliśmy | Co weryfikować |
+|---|---|---|
+| [Jessica Daniels](https://x.com/Jessica74087045/status/2138085409858994182) | 20 decyzji projektowych o walce. Rozstrzygnięcie trafienia oddzielamy od skutków wizualnych. | Czy jeden atak wywołuje tyle trafień, ile zaplanowano, również przy zmianie FPS? |
+| [Jacob Rodri](https://x.com/jacobrodri_/status/2138278370404094235) | 20 wzorców progresji z własnymi alternatywami dla presji utraty nagrody, płatnych ratunków i obwiniania za nieobecność. | Czy powrót po przerwie jest zrozumiały, dobrowolny i zachowuje zapis? |
+| [wluha](https://x.com/cryptowluha/status/2136446577828856049) | 8 procedur od prostego prototypu do prezentacji. Zastąpiliśmy instrukcje dla jednego modelu kryteriami zakończenia zadania. | Czy agent wykonał próbę, czy tylko opisał plan? |
+
+To autorskie adaptacje ilustracji. Nie traktujemy deklaracji o czasie produkcji, zużyciu tokenów ani wpływie na utrzymanie graczy jako wyników badań. Niektóre karty pogłębiają istniejące mechaniki. Liczba wpisów nie oznacza liczby niezależnych efektów.

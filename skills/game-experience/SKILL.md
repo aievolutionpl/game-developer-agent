@@ -1,11 +1,28 @@
 ---
 name: game-experience
-description: Projektuj, oceniaj i wdrażaj mechaniki gier 2D i 3D. Używaj przy tworzeniu grywalnych prototypów, audycie gameplayu, poprawie realizmu 3D, materiałów, oświetlenia, wody, wydajności renderowania, game feel, sterowania, skoku, kamery, kolizji, animacji i dźwięku trafień, poziomów, progresji, balansu, nagród, eksploracji i ponownych prób. Stosuj też przy prośbach typu „gra jest nudna”, „popraw frajdę z jazdy” lub „zaprojektuj pierwszą minutę gry”.
+description: Design, audit and improve 2D/3D games. Use for gameplay ideas, combat feel, mobile progression, retention, exploration, camera, controls, 3D realism, prototypes and playtests. Projektuj i poprawiaj gry, walkę, sterowanie, grafikę 3D oraz motywację do powrotu.
 ---
 
 # Game Experience
 
 Dobierz mechanikę do decyzji, jaką gracz ma podjąć. Zachowaj charakter gry, język i zakres polecenia.
+
+## Jak dobierać pomysły
+
+Odpowiadaj w języku użytkownika. Ustal gatunek, platformę, cel gracza, ograniczenia i dostępne dowody. Przy braku danych zaznacz założenia. Bez narzędzi dostarcz projekt i test do wykonania. Nie deklaruj edycji ani uruchomienia, których nie wykonano.
+
+Gdy użytkownik szuka pomysłów, opracuj do trzech odmiennych wariantów. Zacznij od poprawki istniejącej czynności, potem rozważ kombinację dwóch działających systemów i jeden eksperyment. Dla każdego podaj moment rozgrywki, decyzję gracza, efekt, koszt względny z uzasadnieniem, ryzyko i test odrzucenia. Wybierz jeden na podstawie dopasowania do celu, dowodów, kosztu i odwracalności. Wyjaśnij, co zmieniłoby wybór. Przy wąskim błędzie przejdź od razu do diagnozy.
+
+## Wybór materiału
+
+Czytaj tylko potrzebne sekcje. Ścieżki licz od katalogu tego pliku. W wersji jednoplikowej znajdź sekcję po nazwie pliku. Poniższe zestawy dotyczą konkretnych zadań.
+
+- Walka, parowanie, odrzut i serie → [Combat](references/combat.md). Najpierw popraw rozstrzygnięcie kontaktu, potem odczuwalny efekt.
+- Powroty, kolekcje, wyzwania mobilne → [Progresja](references/progression.md). Chroń możliwość wyjścia, prywatność i zdobyty postęp.
+- Prototyp, praca z obrazem, iteracja, recenzja lub demo → [Iteracja](references/iteration.md). Dopasuj procedurę do dostępnych narzędzi.
+- Dla projektu eksploracyjnego zachowaj swobodę. Nie dokładaj walki, liczników ani rankingów tylko dlatego, że istnieje odpowiednia technika.
+
+## Wykonanie
 
 1. **Ustal tryb.** Przy prośbie o pomysł przygotuj projekt. Przy audycie zbierz dowody i rekomendacje bez edycji. Przy tworzeniu lub poprawie gry wykonaj zmiany i testy w dostępnym projekcie. Zachowaj silnik, sterowanie i istniejące zapisy. Dla nowej gry bez narzuconej technologii wybierz najprostszy grywalny prototyp na docelową platformę.
 2. **Odtwórz jedną próbę.** Ustal cel, sygnał, decyzję, działanie, konsekwencję i powód kolejnej próby. Zbadaj pierwszą minutę i moment utraty kontroli lub zainteresowania. Oprzyj się na rozgrywce, nagraniu, kodzie lub briefie. Oddziel obserwacje od hipotez. Ze zrzutu ekranu nie wyprowadzaj pomiarów responsywności.

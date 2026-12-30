@@ -18,6 +18,10 @@ for path in skills:
     check(path.relative_to(root).as_posix() in routes, f'Not routed: {path}')
     check(f'| {path.parent.name} |' in evals, f'No eval: {path}')
     check(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', path.parent.name) and len(path.parent.name) <= 64, path)
+    # This collection intentionally supports a strict single-line YAML subset.
+    check(re.fullmatch(r'---\nname: [a-z0-9-]+\ndescription: [^\n]{1,1024}\n---\n[\s\S]+', data), f'Invalid metadata: {path}')
+    desc = next((line[13:] for line in data.splitlines() if line.startswith('description: ')), '')
+    check(desc.strip() and ': ' not in desc and ' #' not in desc, f'Unsafe plain YAML: {path}')
     header = data.split('---', 2)
     check(len(header) == 3 and not header[0] and
           'name: ' + path.parent.name in header[1].splitlines() and

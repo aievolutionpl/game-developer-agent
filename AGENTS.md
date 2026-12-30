@@ -12,3 +12,7 @@
 - Przy imporcie modeli lub problemie ze skalą przeczytaj [Game Assets 3D](skills/game-assets-3d/SKILL.md) przed modyfikacją geometrii.
 - Przy spadku płynności wybierz [Game Performance](skills/game-performance/SKILL.md). Jeśli otrzymasz pary CSV w formacie z README, uruchom [analizator klatek](tools/frames.py). Nie przedstawiaj przykładowych danych jako pomiaru gry.
 - Gdy użytkownik prosi o ocenę skilla, skorzystaj z [prób porównawczych](evals/README.md). Przy zwykłym zadaniu nie ładuj kryteriów oceny.
+
+## Dobór pomysłów
+
+Jeśli użytkownik prosi o pomysły, porównaj do trzech alternatyw w Game Experience. Opisz czynność gracza, koszt, ryzyko i próbę, która obali pomysł. Rekomenduj jedną. Dla walki użyj combat.md, dla motywacji do powrotu progression.md, dla etapów pracy iteration.md w references tego skilla. Przy ograniczeniach klienta sprawdź [sposoby importu](docs/compatibility.md).
