@@ -10,9 +10,14 @@ def check(condition, message):
 
 index = (root / 'README.md').read_text(encoding='utf8')
 skills = sorted(root.glob('skills/*/SKILL.md'))
-check(len(skills) >= 3, 'Missing skills')
+routes = (root / 'AGENTS.md').read_text(encoding='utf8')
+evals = (root / 'evals/README.md').read_text(encoding='utf8')
+check(bool(skills), 'Missing skills')
 for path in skills:
     data = path.read_text(encoding='utf8')
+    check(path.relative_to(root).as_posix() in routes, f'Not routed: {path}')
+    check(f'| {path.parent.name} |' in evals, f'No eval: {path}')
+    check(re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', path.parent.name) and len(path.parent.name) <= 64, path)
     header = data.split('---', 2)
     check(len(header) == 3 and not header[0] and
           'name: ' + path.parent.name in header[1].splitlines() and
@@ -22,11 +27,17 @@ for path in root.rglob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)', path.read_text(encoding='utf8')):
         if not link.startswith(('https://','http://','#')):
             check((path.parent / link.split('#')[0]).is_file(), f'{path}: {link}')
-for name in ['mechaniki','game-feel','realizm-3d']:
-    path = root / 'skills/game-experience/references' / (name + '.md')
+catalogs = sorted(root.glob('skills/*/references/*.md'))
+total = 0
+check(bool(catalogs), 'Missing catalogs')
+for path in catalogs:
     data = path.read_text(encoding='utf8')
-    check('https://' in data, f'Missing source: {name}')
-    check(re.findall(r'^(\d+)\. ', data, re.M) == list(map(str, range(1,21))), name)
+    check('https://' in data, f'Missing source: {path}')
+    numbers = [int(x) for x in re.findall(r'^(\d+)\. ', data, re.M)]
+    check(numbers and numbers == list(range(1, len(numbers)+1)), f'Numbering: {path}')
+    total += len(numbers)
+    skill = (path.parents[1] / 'SKILL.md').read_text(encoding='utf8')
+    check(f'references/{path.name}' in skill, f'Unlinked: {path}')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'OK: {len(skills)} skills, 3 core catalogs, local links')
+print(f'OK: {len(skills)} skills, {len(catalogs)} catalogs, {total} entries, local links and eval coverage')

@@ -1,29 +1,76 @@
 # Game Developer Agent
 
-Warsztat dla agentów budujących gry 2D i 3D. Zawiera instrukcje, skille i przykłady testów. Działa z agentem, który potrafi czytać pliki projektu.
+**5 skilli dla agentów AI budujących gry 2D i 3D · 60 porad · testy lokalne**
 
-## Zacznij od jednego zadania
+Od pierwszej grywalnej sceny po diagnozę przycięć. Daj agentowi ten katalog oraz dostęp do kodu gry. Agent dobierze procedurę do problemu, wprowadzi zmianę w projekcie i opisze, co udało się sprawdzić.
 
-Otwórz ten katalog obok kodu gry i wskaż agentowi [AGENTS.md](AGENTS.md). Przy pracy w osobnym projekcie podaj też ścieżkę do jego źródeł.
+[Instrukcja dla agenta](AGENTS.md) · [Przykład Jersey 3D](examples/jersey.md) · [Źródła i decyzje](docs/research.md) · [Zgłoś poradę](CONTRIBUTING.md)
 
-> Przeczytaj AGENTS.md z game-developer-agent. W mojej grze 3D przejście ze spaceru do fotografowania przesuwa kadr. Odtwórz błąd, popraw kamerę i sprawdź pięć przełączeń w obie strony. Zachowaj sterowanie i pokaż wyniki.
+## Start w jednej minucie
 
-| Zadanie | Od czego zacząć |
-|---|---|
-| Pierwsza grywalna scena | [Game Prototype](skills/game-prototype/SKILL.md) |
-| Poprawa istniejącej gry | [Game Experience](skills/game-experience/SKILL.md) |
-| Regresja lub spadki płynności | [Game Playtest](skills/game-playtest/SKILL.md) |
+Sklonuj repozytorium obok katalogu gry. Do prywatnego repo potrzebujesz dostępu na GitHubie.
 
-## Biblioteka
+```bash
+git clone https://github.com/aievolutionpl/game-developer-agent.git
+```
 
-- [20 mechanik rozgrywki](skills/game-experience/references/mechaniki.md) • decyzje, progresja i eksploracja
-- [20 technik game feel](skills/game-experience/references/game-feel.md) • kamera, sterowanie i reakcje
-- [20 technik realizmu 3D](skills/game-experience/references/realizm-3d.md) • światło, materiały i otoczenie
+Otwórz oba katalogi w środowisku agenta. Wklej polecenie i podmień nazwę folderu gry.
 
-Każdy katalog wskazuje źródło inspiracji. Niektóre zasady rozwijają ten sam problem z różnych stron. Parametry są punktami startowymi do prób.
+> Przeczytaj game-developer-agent/AGENTS.md. Gra jest w ./jersey-3d. Po przejściu ze spaceru do trybu fotograficznego kamera przesuwa kadr. Odtwórz błąd, znajdź przyczynę i wprowadź najmniejszą poprawkę. Sprawdź pięć przełączeń w obie strony, także po obrocie przy ścianie. Podaj wynik przed i po oraz testy, których nie udało się wykonać.
 
-## Rozwój
+Repozytorium dostarcza instrukcje i narzędzia. Uruchamiasz je w swoim agencie i silniku gry. Możesz też wskazać agentowi pojedynczy plik SKILL.md wraz z jego katalogiem. Do czytania porad nie potrzebujesz Pythona.
 
-[Przykład Jersey 3D](examples/jersey.md) pokazuje, jak przełożyć pomysł na sprawdzalną zmianę. Nowe materiały zgłaszaj przez Issues, wybierając szablon „Nowa technika”. [Zasady oceny](CONTRIBUTING.md) pomagają odróżnić pomysł od potwierdzonego wyniku.
+## Wybierz zadanie
 
-Uruchom lokalnie `python3 tools/check.py` z katalogu głównego. Test sprawdza strukturę kolekcji. Testy gier wykonuj oddzielnie w ich projektach.
+| Co chcesz osiągnąć | Otwórz | Czego oczekiwać |
+|---|---|---|
+| Mam pomysł, chcę w niego zagrać | [Game Prototype](skills/game-prototype/SKILL.md) | Jedna scena, decyzja, wynik i powtórka |
+| Gracz gubi cel albo walczy z kamerą | [Game Experience](skills/game-experience/SKILL.md) | Diagnoza, poprawka i przypadek graniczny |
+| Budynek GLB wygląda źle po imporcie | [Game Assets 3D](skills/game-assets-3d/SKILL.md) | Ocena skali, materiałów, kolizji i LOD |
+| Przy wjeździe do miasta obraz się zacina | [Game Performance](skills/game-performance/SKILL.md) | Pomiar CPU, GPU lub ładowania oraz porównanie wariantów |
+| Chcę wiedzieć, czy poprawka działa | [Game Playtest](skills/game-playtest/SKILL.md) | Kroki odtworzenia, wynik i lista regresji |
+
+## Biblioteka technik
+
+| [Projektowanie gry](skills/game-experience/references/mechaniki.md) | [Game feel](skills/game-experience/references/game-feel.md) | [Realizm 3D](skills/game-experience/references/realizm-3d.md) |
+|---|---|---|
+| Ryzyko i nagroda, sekrety, progresja, powrót po porażce | Buforowanie wejścia, reakcja kamery, kolizje, dźwięk | Głębia wody, mokry asfalt, mgła, szkło i oświetlenie |
+
+Najpierw sprawdź jeden objaw. Na przykład płaska woda w porcie może wymagać korekty widoczności dna. Dodawanie kosztownych odbić przed takim testem utrudni ustalenie, co poprawiło obraz.
+
+## Przykład • Jersey 3D
+
+**Cel** to czytelne płycizny w St Aubin podczas odpływu. [Scenariusz terenowy](examples/jersey.md) prowadzi od tego samego ujęcia przy trzech poziomach wody do osobnej próby na telefonie.
+
+> Przeprowadź wyłącznie audyt portu. Wskaż dowody z kodu lub nagrania. Zaproponuj jedną zmianę materiału wody, wariant dla telefonu i test wykrywający pianę na odsłoniętym piasku. Nie zmieniaj symulacji pływów.
+
+## Porównaj dwie wersje gry
+
+W katalogu repozytorium uruchom przykład z Pythonem 3.10+ bez instalowania zależności.
+
+```bash
+python3 tools/frames.py examples/before.csv examples/after.csv
+```
+
+**Przykład na danych syntetycznych.** To krótkie serie do nauki obsługi narzędzia. Nie są pomiarami Jersey 3D.
+
+| Przejazd | P95 przed | P95 po | Zmiana |
+|---|---:|---:|---:|
+| 1 | 14 ms | 12 ms | −14,29% |
+| 2 | 15 ms | 13 ms | −13,33% |
+| 3 | 16 ms | 14 ms | −12,50% |
+
+P95 to czas, którego nie przekracza co najmniej 95% klatek w próbie. Niższy czas oznacza szybsze klatki. Narzędzie pokazuje również medianę i maksimum. Mediana procentowych zmian P95 w tym przykładzie wynosi −13,33%.
+
+Dla własnych danych przygotuj dwa CSV z nagłówkiem `run,frame_ms`. Każdy wiersz to jedna klatka, np. `port-1,16.7`. Użyj tych samych identyfikatorów przejazdów w obu plikach. Zapisuj pełną trasę na tym samym sprzęcie i przy tych samych ustawieniach. Skrypt porównuje dostarczone próbki, sam nie rejestruje obrazu ani czasu klatek. Ostrzeżenie o małej próbie jest wskazówką, a nie testem istotności.
+
+## Jak sprawdzamy jakość
+
+```bash
+python3 tools/check.py
+python3 -m unittest discover -s tests -v
+```
+
+Pierwsze polecenie kontroluje katalogi, odnośniki i zestaw scenariuszy. Drugie sprawdza obliczenia oraz obsługę błędów. [Ocena odpowiedzi agenta](evals/README.md) wymaga osobnej próby z wybranym modelem.
+
+Nową technikę dodaj przez [szablon zgłoszenia](.github/ISSUE_TEMPLATE/technique.md). Dołącz źródło, objaw i sposób sprawdzenia rezultatu. [Zasady rozwoju biblioteki](CONTRIBUTING.md) wyjaśniają, kiedy oznaczyć rozwiązanie jako sprawdzone.
