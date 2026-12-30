@@ -9,11 +9,15 @@ def check(condition, message):
         errors.append(str(message))
 
 index = (root / 'README.md').read_text(encoding='utf8')
-skills = sorted(root.glob('skills/*/SKILL.md'))
+skills = sorted(root.glob('skills/*/SKILL.md')) + sorted(root.glob('en/skills/*/SKILL.md'))
 routes = (root / 'AGENTS.md').read_text(encoding='utf8')
 evals = (root / 'evals/README.md').read_text(encoding='utf8')
 check(bool(skills), 'Missing skills')
 for path in skills:
+    english = path.relative_to(root).parts[0] == 'en'
+    index = (root / ('README.en.md' if english else 'README.md')).read_text(encoding='utf8')
+    routes = (root / ('AGENTS.en.md' if english else 'AGENTS.md')).read_text(encoding='utf8')
+    evals = (root / ('en/evals.md' if english else 'evals/README.md')).read_text(encoding='utf8')
     data = path.read_text(encoding='utf8')
     check(path.relative_to(root).as_posix() in routes, f'Not routed: {path}')
     check(f'| {path.parent.name} |' in evals, f'No eval: {path}')
@@ -31,7 +35,7 @@ for path in root.rglob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)', path.read_text(encoding='utf8')):
         if not link.startswith(('https://','http://','#')):
             check((path.parent / link.split('#')[0]).is_file(), f'{path}: {link}')
-catalogs = sorted(root.glob('skills/*/references/*.md'))
+catalogs = sorted(p for skill in skills for p in (skill.parent / 'references').glob('*.md'))
 total = 0
 check(bool(catalogs), 'Missing catalogs')
 for path in catalogs:
@@ -44,4 +48,4 @@ for path in catalogs:
     check(f'references/{path.name}' in skill, f'Unlinked: {path}')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'OK: {len(skills)} skills, {len(catalogs)} catalogs, {total} entries, local links and eval coverage')
+print(f'OK: {len(skills)} localized skills, {len(catalogs)} catalogs, {total} entries across both languages, local links and eval coverage')

@@ -10,7 +10,7 @@
 | GitHub Copilot z obsługą skilli | Umieść folder game-experience w .github/skills/ projektu. |
 | Własny agent lub małe okno kontekstu | Przekaż treść SKILL.md oraz treść wybranych plików references z ich nazwami. Zachowaj instrukcje systemowe i uprawnienia narzędzi swojego środowiska. |
 
-Bez odczytu plików samo podanie ścieżki lub adresu prywatnego repo nie wystarcza. Wersja tekstowa jest po polsku z angielskimi słowami kluczowymi. Agent musi rozumieć polski i mieć miejsce na treść oraz zadanie. Eksport nie dodaje silnika gry, dostępu do komputera, funkcji pracy w tle ani obsługi obrazu.
+Bez odczytu plików samo podanie ścieżki lub adresu prywatnego repo nie wystarcza. Wybierz [wersję polską](../portable/game-experience.md) lub [angielską](../portable/game-experience.en.md). Agent potrzebuje miejsca na treść i zadanie. Eksport nie dodaje silnika gry, dostępu do komputera, funkcji pracy w tle ani obsługi obrazu.
 
 ## Eksport z katalogu głównego
 
@@ -23,7 +23,7 @@ python3 tools/portable.py game-experience ../my-game/.agents/skills --folder
 python3 tools/portable.py game-experience ../my-game/game-experience.md
 ```
 
-W Windows możesz użyć py -3 zamiast python3. Wersja folderowa tworzy podkatalog z nazwą skilla i zachowuje materiały. Trzecia komenda przygotowuje katalog projektu dla Codex. Eksporter odmawia nadpisania istniejącego celu. Przy aktualizacji wygeneruj osobną kopię i porównaj zmiany. Nie instaluj równocześnie kilku kopii jednego skilla w ścieżkach automatycznego wykrywania.
+Eksporter domyślnie wybiera język polski. Dodaj opcję `--lang en`, aby użyć angielskiego. W Windows możesz użyć py -3 zamiast python3. Wersja folderowa tworzy podkatalog z nazwą skilla i zachowuje materiały. Trzecia komenda przygotowuje katalog projektu dla Codex. Eksporter odmawia nadpisania istniejącego celu. Przy aktualizacji wygeneruj osobną kopię i porównaj zmiany. Nie instaluj równocześnie kilku kopii jednego skilla w ścieżkach automatycznego wykrywania.
 
 ## Test po podłączeniu
 

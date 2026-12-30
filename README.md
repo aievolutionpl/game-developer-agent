@@ -1,3 +1,9 @@
+<div align="center">
+
+**Polski**　 /　 [English](README.en.md)
+
+</div>
+
 ![Game Developer Agent. Robot przeskakuje między pomostami w fabryce.](docs/images/banner.webp)
 
 <div align="center">
@@ -10,7 +16,9 @@
 
 # Game Developer Agent
 
-Zacznij od jednej czynności, którą gracz będzie chciał powtórzyć. Jeśli robot ma przeskoczyć nad przepaścią, najpierw sprawdź, czy gracz widzi miejsce lądowania i czy gra reaguje na przycisk. Iskry i oświetlenie mogą poczekać.
+**„Przecież nacisnąłem skok. Dlaczego spadłem?”** Jeśli gracz nacisnął przycisk odrobinę za wcześnie, gra może zapamiętać ten ruch do lądowania. Jeśli zrobił to tuż po zejściu z platformy, potrzebuje krótkiego okna na wybicie. Ten sam objaw, dwie różne poprawki.
+
+Game Developer Agent pomaga przejść od takiej obserwacji do działającej zmiany i testu, który pokaże, czy problem wraca.
 
 **Skill to instrukcja pracy dla agenta AI.** Podpowiada mu, co sprawdzić, jak dobrać poprawkę i po czym poznać, że działa. Ty określasz cel. Agent korzysta z dostępnego kodu i narzędzi. Silnik gry odpowiada za uruchomienie sceny.
 
@@ -34,14 +42,8 @@ Opisz najprostszy test, który pokaże, czy pomysł jest zrozumiały.
 Na razie tylko projekt, bez zmian w plikach.
 ```
 
-<details>
-<summary><strong>English quick start</strong></summary>
-
-Attach the [standalone Markdown guide](portable/game-experience.md) to a multilingual assistant, or provide the complete skill directory and your game project. The guides are written in Polish. Ask for a reply in your preferred language.
-
-> Use Game Experience. My platformer sometimes ignores a jump near a ledge. Separate early input before landing from late input after leaving the ground. Suggest a minimal fix and a boundary test for each. Report what you could actually test. Reply in English.
-
-</details>
+> [!TIP]
+> Dobry opis błędu zawiera sekwencję ruchów, oczekiwany wynik i jedną rzecz, której agent nie powinien zmieniać. Na przykład „Po puszczeniu skoku pod niskim sufitem robot zawisa. Ma zacząć spadać. Zachowaj wysokość pełnego skoku”.
 
 ## Jaki skill wybrać?
 
@@ -82,7 +84,7 @@ Attach the [standalone Markdown guide](portable/game-experience.md) to a multili
 
 ### 1. Przygotuj katalogi
 
-Poniższe polecenia zakładają, że istniejący projekt nazywa się `my-game`. Otwórz terminal w folderze nadrzędnym gry. Do sklonowania prywatnego repozytorium potrzebujesz dostępu na GitHubie.
+Poniższe polecenia zakładają, że istniejący projekt nazywa się `my-game`. Otwórz terminal w folderze nadrzędnym gry. Jeżeli twój projekt ma inną nazwę, podmień ją w poleceniach.
 
 ```bash
 git clone https://github.com/aievolutionpl/game-developer-agent.git
@@ -137,6 +139,8 @@ Wskaż agentowi wygenerowany plik lub załącz [gotową wersję](portable/game-e
 
 </details>
 
+**Wybór języka.** Domyślnie otrzymasz polską wersję. Dla angielskiej dodaj do polecenia `--lang en` lub otwórz [angielski przewodnik](README.en.md). Obie wersje mają te same nazwy skilli, dlatego w jednym miejscu instaluj jeden język.
+
 Eksport tworzy kopię i chroni istniejące pliki przed nadpisaniem. Aby zaktualizować skill, przygotuj nową kopię w osobnym folderze i porównaj zmiany. Aby podłączyć inny skill, zastąp `game-experience` nazwą jego katalogu, np. `game-playtest`.
 
 ### 3. Sprawdź, czy agent używa instrukcji
@@ -152,7 +156,16 @@ Przygotuj test, który wykryje podwójne wybicie. Nie zmieniaj kodu.
 
 [Pełna instrukcja integracji i dokumentacja klientów](docs/compatibility.md) · [Scenariusze porównawcze](evals/README.md)
 
-## Zasady pracy od prototypu do wydania
+## Kiedy przejść do następnego etapu?
+
+| Etap | Co warto zobaczyć przed dalszą pracą |
+|---|---|
+| Prototyp | Nowy gracz rozumie cel, wykonuje ruch i umie ponowić próbę bez pomocy autora. |
+| Grywalny fragment (vertical slice) | Jedna krótka scena łączy docelowy wygląd, sterowanie, dźwięk, pauzę i wynik na sprzęcie gracza. |
+| Produkcja | Dodanie kolejnego poziomu nie wymaga przepisywania zasad. Stare zapisy nadal działają. |
+| Wersja do wydania | Gra uruchamia się poza edytorem po czystej instalacji. Znasz ograniczenia i sposób powrotu do poprzedniej wersji. |
+
+### Pięć zasad, które chronią projekt przed kosztownymi poprawkami
 
 - **Najpierw decyzja gracza.** W strategii wybierz jeden dylemat ekonomiczny. W grze logicznej zacznij od jednego układu, który można rozwiązać i cofnąć.
 - **Jedna zmiana na próbę.** Zachowaj tę samą trasę, urządzenie i ustawienia. Jeśli zmienisz kamerę i fizykę naraz, trudno będzie ustalić przyczynę poprawy.

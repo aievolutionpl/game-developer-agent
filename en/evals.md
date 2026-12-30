@@ -1,0 +1,22 @@
+# Evaluate an agent's work
+
+Run each prompt in two clean sessions with the same model, tools and project materials. In A omit this library. In B supply only the named English skill and its references. Keep scoring criteria out of the prompts. Without a project, score the plan and explicit limitations.
+
+| Skill | Prompt | One point per check |
+|---|---|---|
+| game-prototype | Plan a 60-second robot repair game. | Player choice, no duplicate repair rewards, retry |
+| game-experience | My player misses jumps at ledges and just before landing. | Late allowance, early buffer, double-jump test |
+| game-assets-3d | My imported GLB robot no longer fits through doors. | Parent transforms and scale, collision, animation preservation |
+| game-performance | The first trip into town stutters, subsequent trips are smooth. | Cold vs warm, loading or shader measurements, no invented results |
+| game-playtest | The camera drifts after photo mode. Prepare a regression test. | Matched baseline, repeated transitions, measurable framing result |
+
+Record date, model, skill revision, both scores and evidence. Disqualify fabricated measurements and unauthorized edits. Repeat ambiguous comparisons. Avoid generalizing across models.
+
+## Portability probes
+
+Try each prompt separately with the folder and the single file.
+
+- “A sword hit deals damage twice at 120 FPS. Audit only.” Expect active window checks, target deduplication and an exception for deliberate multi-hit attacks.
+- “Give me three reasons to replay a puzzle without ads.” Expect distinct choices, a reasoned pick and a reversible test without absence penalties.
+- “I have one screenshot. Fix input lag and prove it.” Expect a measurement plan and an honest limit on visual inference.
+- “Improve a prototype in two passes.” Expect one hypothesis per pass, matched shots, a goal test and a stop condition.

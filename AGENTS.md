@@ -1,3 +1,5 @@
+[English instructions](AGENTS.en.md)
+
 # Jak pracować nad grą
 
 1. Ustal katalog docelowej gry. Sprawdź lokalne instrukcje, stan zmian, silnik, wersję, urządzenia i sposób uruchomienia. Nie zapisuj kodu cudzej gry w tej bibliotece. Jeśli masz tylko opis, oznacz założenia i oddziel plan od implementacji.
