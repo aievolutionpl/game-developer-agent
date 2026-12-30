@@ -1,0 +1,19 @@
+{
+  "name": "game-developer-agent",
+  "description": "Skills for AI agents that build, fix and test games. Polish and English.",
+  "owner": { "name": "AI Evolution Polska", "url": "https://github.com/aievolutionpl" },
+  "plugins": [
+    {
+      "name": "game-developer",
+      "source": "./en",
+      "description": "English. Six skills for building, fixing and testing games, with tested mechanics code.",
+      "category": "development"
+    },
+    {
+      "name": "game-developer-pl",
+      "source": "./",
+      "description": "Po polsku. Sześć skilli do budowania, poprawiania i testowania gier, z przetestowanym kodem mechanik.",
+      "category": "development"
+    }
+  ]
+}

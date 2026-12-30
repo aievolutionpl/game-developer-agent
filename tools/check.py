@@ -32,7 +32,9 @@ for path in skills:
           re.search(r'^description: \S', header[1], re.M), path)
     check(path.relative_to(root).as_posix() in index, f'Not indexed: {path}')
 for path in root.rglob('*.md'):
-    for link in re.findall(r'\]\(([^)]+)\)', path.read_text(encoding='utf8')):
+    prose = re.sub(r'^ *```.*?^ *```', '', path.read_text(encoding='utf8'), flags=re.M | re.S)  # code is not a link
+    links = re.findall(r'\]\(([^)]+)\)', prose) + re.findall(r'(?:src|srcset)="([^"]+)"', prose)
+    for link in links:
         if not link.startswith(('https://','http://','#')):
             check((path.parent / link.split('#')[0]).is_file(), f'{path}: {link}')
 catalogs = sorted(p for skill in skills for p in (skill.parent / 'references').glob('*.md'))
@@ -46,6 +48,9 @@ for path in catalogs:
     total += len(numbers)
     skill = (path.parents[1] / 'SKILL.md').read_text(encoding='utf8')
     check(f'references/{path.name}' in skill, f'Unlinked: {path}')
+for name in {p.name for p in (root / 'skills').glob('*/scripts/*')}:
+    copies = {p.read_bytes() for p in root.glob(f'**/skills/*/scripts/{name}')}
+    check(len(copies) == 1, f'Copies of {name} differ between languages')
 if errors:
     raise SystemExit('\n'.join(errors))
 print(f'OK: {len(skills)} localized skills, {len(catalogs)} catalogs, {total} entries across both languages, local links and eval coverage')

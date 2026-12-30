@@ -41,6 +41,9 @@ def markdown(name, lang="pl"):
 
     for text in [body] + [f"## {p.name}\n\n{p.read_text(encoding='utf8')}" for p in refs]:
         sections.append(re.sub(r'\[([^\]]+)\]\(([^)]+)\)', inline, text.strip()))
+    for path in sorted((folder / "scripts").glob("*.mjs")):
+        if not path.name.endswith(".test.mjs"):  # a chat has no files, so the document carries the code
+            sections.append(f"## scripts/{path.name}\n\n```js\n{path.read_text(encoding='utf8').strip()}\n```")
     return "\n\n".join(sections) + "\n"
 
 

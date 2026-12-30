@@ -23,6 +23,7 @@ Resolve paths from this directory. In the standalone version, look up the matchi
 - [Progression](references/progression.md) for collections, replay and mobile challenges. Protect privacy, earned progress and freedom to stop.
 - [3D realism](references/realism-3d.md) for rendering, materials, lighting and performance tradeoffs.
 - [Iteration](references/iteration.md) for prototypes, image references, reviews, testing and demos.
+- The game-mechanics skill, once the decision is made and a jump, attack, chain, camera or save has to be written. It has tested code with the timing boundaries settled. Without it, use the descriptions above.
 
 For a new game or broad audit, use the references that match its dimensions and goals. Combine related guidance on telegraphs and retries. Preserve free exploration. Avoid imposing combat, timers or rankings on a peaceful game.
 

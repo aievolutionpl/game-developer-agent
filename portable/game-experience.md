@@ -17,6 +17,7 @@ Czytaj tylko potrzebne sekcje. Ścieżki licz od katalogu tego pliku. W wersji j
 - Walka, parowanie, odrzut i serie → Combat (combat.md). Najpierw popraw rozstrzygnięcie kontaktu, potem odczuwalny efekt.
 - Powroty, kolekcje, wyzwania mobilne → Progresja (progression.md). Chroń możliwość wyjścia, prywatność i zdobyty postęp.
 - Prototyp, praca z obrazem, iteracja, recenzja lub demo → Iteracja (iteration.md). Dopasuj procedurę do dostępnych narzędzi.
+- Gdy decyzja jest już podjęta i trzeba napisać skok, cios, serię, kamerę lub zapis → skill game-mechanics. Zawiera przetestowany kod z gotowymi granicami czasu. Bez niego skorzystaj z opisów poniżej.
 - Dla projektu eksploracyjnego zachowaj swobodę. Nie dokładaj walki, liczników ani rankingów tylko dlatego, że istnieje odpowiednia technika.
 
 ## Wykonanie

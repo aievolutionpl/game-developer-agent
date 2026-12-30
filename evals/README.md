@@ -6,6 +6,7 @@ Każdy wiersz to osobny scenariusz. Uruchom jego polecenie w dwóch czystych ses
 |---|---|---|---|---|
 | game-prototype | Zaplanuj małą grę o naprawie robotów w 60 sekund. | gracz podejmuje decyzję | ta sama naprawa nie nalicza punktów dwa razy | można powtórzyć próbę |
 | game-experience | Na krawędzi postać gubi skok, czasem też tuż przed lądowaniem. | osobne okno po krawędzi | bufor przed lądowaniem | test podwójnego wybicia |
+| game-mechanics | Mój cios mieczem zabiera raz 1, a raz 6 punktów życia, zależnie od komputera. Napraw to. | jedno trafienie na cel i zamach | czas z pętli gry, nie z zegara | porównanie co najmniej dwóch wartości FPS |
 | game-assets-3d | Po imporcie GLB robot nie mieści się w drzwiach. Jak to zdiagnozować? | skala i transformacja rodzica | obrys i kolizje | zachowanie animacji |
 | game-performance | Przy pierwszym wjeździe do miasta gra przycina, a potem jest płynna. | porównanie zimnego i ciepłego przejazdu | pomiar ładowania lub shaderów | brak wymyślonych wyników |
 | game-playtest | Po powrocie z aparatu kamera ucieka. Przygotuj test regresji. | identyczny stan wyjściowy | sekwencja wielokrotnych przełączeń | mierzalny wynik dotyczący kadru |

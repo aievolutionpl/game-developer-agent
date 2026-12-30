@@ -2,243 +2,279 @@
 
 **Polski**　 /　 [English](README.en.md)
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/banner.webp">
+  <img src="docs/images/hero.webp" alt="Game Developer Agent. Robot przeskakuje nad przepaścią do otwartej bramy." width="100%">
+</picture>
+
+### Od „mam pomysł na grę” do czegoś, w co chcesz zagrać jeszcze raz
+
+Piękny zwiastun nie uratuje skoku, który nie działa. Ten zestaw uczy agenta AI tego, co gracze czują w palcach: kiedy wybaczyć błąd, jak zadać cios i dlaczego chce się spróbować znowu.
+
+**6 skilli**　·　**przetestowany kod mechanik**　·　**grywalny poziom**　·　**6 światów na start**
+
+[**Zainstaluj**](#instalacja)　 ·　 [**Zagraj w demo**](#zagraj-w-demo)　 ·　 [**Sześć światów**](#jaką-grę-zrobisz)　 ·　 [**Wybierz skill**](#który-skill)　 ·　 [**Wersja do czatu**](portable/game-experience.md)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/world-duel.webp">
+  <img src="docs/images/worlds.webp" alt="Sześć światów: pojedynek z kolosem, dolina z uśpioną maszyną, nocny rajd, wrak stacji, zaśnieżony port i miasto na żółwiu." width="100%">
+</picture>
+
+<sub>Grafika koncepcyjna AI. Sześć światów z opisem i promptem czeka <a href="#jaką-grę-zrobisz">niżej</a>.</sub>
+
 </div>
 
-![Game Developer Agent. Robot przeskakuje między pomostami w fabryce.](docs/images/banner.webp)
+## Ten sam przycisk, dwa wyniki
 
-<div align="center">
+To, co odróżnia świetną grę od ładnej, trwa jedną dziesiątą sekundy. W każdej parze obie gry dostają identyczne wejścia. Różni je jedna reguła.
 
-**5 skilli**　 ·　 **100 technik projektowania**　 ·　 **8 procedur pracy**　 ·　 **2D i 3D**
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lab-coyote-still.webp"><img src="docs/images/lab-coyote.webp" alt="Bez reguły robot spada, z regułą przeskakuje przepaść."></picture>
 
-[**Wersja do czatu**](portable/game-experience.md)　 /　 [**Integracja**](docs/compatibility.md)　 /　 [**Przykładowy poziom**](examples/factory.md)　 /　 [**Instrukcje dla agenta**](AGENTS.md)
+**Spóźniony skok.** Gracz nacisnął 75 ms za krawędzią. Dobra gra mu to wybacza.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lab-buffer-still.webp"><img src="docs/images/lab-buffer.webp" alt="Bez reguły drugi skok przepada, z regułą robot odbija się od słupa."></picture>
 
-</div>
+**Zapamiętany skok.** Przycisk wciśnięty tuż przed lądowaniem działa po lądowaniu.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lab-variable-still.webp"><img src="docs/images/lab-variable.webp" alt="Bez reguły krótki skok jest za długi, z regułą robot trafia na środkową platformę."></picture>
 
-# Game Developer Agent
+**Regulowana wysokość.** Krótkie dotknięcie daje niski skok, przytrzymanie wysoki.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lab-dedupe-still.webp"><img src="docs/images/lab-dedupe.webp" alt="Bez reguły jeden cios zadaje obrażenia wiele razy, z regułą dokładnie raz."></picture>
 
-**„Przecież nacisnąłem skok. Dlaczego spadłem?”** Jeśli gracz nacisnął przycisk odrobinę za wcześnie, gra może zapamiętać ten ruch do lądowania. Jeśli zrobił to tuż po zejściu z platformy, potrzebuje krótkiego okna na wybicie. Ten sam objaw, dwie różne poprawki.
+**Jeden cios, jedno trafienie.** Bez zabezpieczenia cios liczy się w każdym kroku gry.
+</td>
+</tr>
+</table>
 
-Game Developer Agent pomaga przejść od takiej obserwacji do działającej zmiany i testu, który pokaże, czy problem wraca.
+Nagrania powstały automatycznie z [działającego demo](demo/index.html). Test pilnuje, żeby każda gra z napisem OFF zawodziła, a każda z ON przechodziła.
 
-**Skill to instrukcja pracy dla agenta AI.** Podpowiada mu, co sprawdzić, jak dobrać poprawkę i po czym poznać, że działa. Ty określasz cel. Agent korzysta z dostępnego kodu i narzędzi. Silnik gry odpowiada za uruchomienie sceny.
+## Instalacja
 
-![Proces agenta. Zadanie, wybór skilla, zmiana i test. Po błędzie powrót do poprawki.](docs/images/workflow.svg)
-
-## Zacznij tutaj
-
-| Masz… | Zrób pierwszy krok |
-|---|---|
-| Pomysł i zwykły czat | Otwórz [Game Experience w jednym pliku](portable/game-experience.md). Pobierz Markdown i załącz go do rozmowy albo wklej treść. |
-| Grę i agenta z dostępem do plików | Podłącz wybrany folder ze skillem według instrukcji poniżej. Udostępnij też projekt gry. |
-| Zespół lub własnego agenta | Zacznij od [AGENTS.md](AGENTS.md). Wskaż katalog biblioteki i osobno katalog gry. Dołączaj materiały odpowiednie do zadania. |
-
-**Pierwszy prompt** · działa również bez kodu
+**Claude Code**, jedno polecenie w oknie rozmowy. Dostajesz wszystkie sześć skilli.
 
 ```text
-Użyj Game Experience. Projektuję platformówkę, w której robot naprawia fabrykę.
-Gracz ma minutę na dotarcie do bramy. Zaproponuj trzy różne decyzje,
-które urozmaicą drogę. Porównaj koszt i ryzyko. Wybierz jedną.
-Opisz najprostszy test, który pokaże, czy pomysł jest zrozumiały.
-Na razie tylko projekt, bez zmian w plikach.
+/plugin install game-developer-pl --marketplace aievolutionpl/game-developer-agent
 ```
 
-> [!TIP]
-> Dobry opis błędu zawiera sekwencję ruchów, oczekiwany wynik i jedną rzecz, której agent nie powinien zmieniać. Na przykład „Po puszczeniu skoku pod niskim sufitem robot zawisa. Ma zacząć spadać. Zachowaj wysokość pełnego skoku”.
+Potem wywołaj skill po nazwie i opisz zadanie, na przykład `/game-developer-pl:game-mechanics popraw mój skok`. Agent może też dobrać go sam, ale przy prostych pytaniach często odpowiada z pamięci.
 
-## Jaki skill wybrać?
+<details>
+<summary><strong>Codex, GitHub Copilot i inni agenci</strong></summary>
 
-| Problem gracza lub twórcy | Skill | Co otrzymasz |
-|---|---|---|
-| „Mam pomysł, ale nie wiem, co zbudować najpierw” | [Game Prototype](skills/game-prototype/SKILL.md) | Małą scenę z celem, wyborem i możliwością powtórki |
-| „Skok jest toporny, a poziom szybko nudzi” | [Game Experience](skills/game-experience/SKILL.md) | Diagnozę, warianty poprawy i test sterowania |
-| „Po imporcie model nie mieści się w drzwiach” | [Game Assets 3D](skills/game-assets-3d/SKILL.md) | Kontrolę skali, materiałów, animacji i kolizji |
-| „Przy pierwszym wejściu do hali obraz przycina” | [Game Performance](skills/game-performance/SKILL.md) | Plan pomiaru i porównanie CPU, GPU oraz ładowania |
-| „Jak sprawdzić, czy poprawka niczego nie zepsuła?” | [Game Playtest](skills/game-playtest/SKILL.md) | Powtarzalne próby, dowody i listę niewykonanych testów |
-
-> [!NOTE]
-> Do pracy nad pomysłami wystarczy czat. Aby zmienić grę, agent potrzebuje dostępu do jej plików. Do potwierdzenia działania potrzebuje też możliwości uruchomienia gry lub wyników prób z urządzenia.
-
-## Od brył do grywalnego poziomu
-
-![Trzy ilustracje tego samego skoku. Prosta geometria, kontrola toru lotu i docelowa oprawa.](docs/images/process.webp)
-
-*Grafika koncepcyjna. Od lewej widać układ poziomu, tor skoku i oprawę docelową.*
-
-| 01 · Zbuduj | 02 · Sprawdź | 03 · Dopracuj |
-|---|---|---|
-| Ustaw dwie platformy, robota i bramę. Pozwól od razu spróbować ponownie. | Zaznacz obszary kolizji i punkt lądowania. Sprawdź skok chwilę przed krawędzią i tuż za nią. | Dodaj animację, dźwięk i światło. Powtórz test bez dźwięku i z wyłączonymi drganiami. |
-
-### Cztery decyzje, które zmieniają rozgrywkę
-
-**Ryzyko czy pewny wynik?** Dolna droga daje jedno ogniwo. Na górnej widać trzy i ruchomą prasę. Gracz powinien zauważyć zagrożenie, zanim wybierze trasę. Obie drogi prowadzą do bramy.
-
-**Zapisać punkty czy iść dalej?** Terminal pozwala zabezpieczyć wynik. Porażka może zabrać jedynie niezapisaną pulę. Sprawdź, co się stanie, gdy gracz zatwierdzi wypłatę dwukrotnie.
-
-**Utrzymać serię czy zwolnić?** Kolejne generatory odnawiają licznik. Jeśli seria trwa dwie sekundy, sprawdź oddzielnie 1999 i 2000 ms. Pauza powinna zatrzymać odliczanie.
-
-**Zagrać bezpiecznie czy precyzyjnie?** Zwykły skok wystarcza do ukończenia poziomu. Zsynchronizowanie go z sygnałem daje premię. Gracz powinien wiedzieć, za co ją dostał.
-
-[**Otwórz scenariusz Fabryki i kartę odbioru →**](examples/factory.md)
-
-## Integracja krok po kroku
-
-### 1. Przygotuj katalogi
-
-Poniższe polecenia zakładają, że istniejący projekt nazywa się `my-game`. Otwórz terminal w folderze nadrzędnym gry. Jeżeli twój projekt ma inną nazwę, podmień ją w poleceniach.
+Pobierz repozytorium do folderu nadrzędnego swojej gry. Zamiast `my-game` wpisz nazwę jej folderu. Potrzebny jest Python 3.10 lub nowszy, w Windows wpisz `py -3` zamiast `python3`.
 
 ```bash
 git clone https://github.com/aievolutionpl/game-developer-agent.git
 cd game-developer-agent
 ```
 
-### 2. Podłącz jeden skill
+| Agent | Polecenie |
+|---|---|
+| Codex | `python3 tools/portable.py game-mechanics ../my-game/.agents/skills --folder` |
+| GitHub Copilot | `python3 tools/portable.py game-mechanics ../my-game/.github/skills --folder` |
+| Claude Code bez wtyczki | `python3 tools/portable.py game-mechanics ../my-game/.claude/skills --folder` |
 
-Wybierz **jedną** z poniższych opcji. Skrypt wymaga Pythona 3.10+ bez dodatkowych pakietów. W Windows możesz zamienić `python3` na `py -3`. Ręcznie wystarczy skopiować cały folder `skills/game-experience` do wybranego katalogu skilli projektu.
-
-<details open>
-<summary><strong>Codex</strong> · .agents/skills/</summary>
-
-```bash
-python3 tools/portable.py game-experience ../my-game/.agents/skills --folder
-```
-
-Sprawdź, czy w projekcie gry istnieje `.agents/skills/game-experience/SKILL.md` oraz sąsiedni katalog `references`. Otwórz projekt gry w Codex i wybierz skill przez `$game-experience`, jeśli klient udostępnia listę skilli.
+Aby dodać inny skill, zamień `game-mechanics` na jego nazwę z tabeli niżej. Eksport nie nadpisuje istniejących plików. [Więcej o zgodności](docs/compatibility.md)
 
 </details>
 
 <details>
-<summary><strong>Claude Code</strong> · .claude/skills/</summary>
+<summary><strong>Zwykły czat, bez dostępu do plików</strong></summary>
 
-```bash
-python3 tools/portable.py game-experience ../my-game/.claude/skills --folder
-```
+Załącz do rozmowy jeden plik.
 
-Otwórz projekt gry i wywołaj `/game-experience` z treścią zadania.
-
-</details>
-
-<details>
-<summary><strong>GitHub Copilot</strong> · .github/skills/</summary>
-
-```bash
-python3 tools/portable.py game-experience ../my-game/.github/skills --folder
-```
-
-W obsługiwanym trybie agenta otwórz projekt gry. Wymień nazwę skilla w poleceniu i sprawdź, czy agent odczytał instrukcję.
+- [Game Experience](portable/game-experience.md), gdy szukasz pomysłów i diagnozy.
+- [Game Mechanics](portable/game-mechanics.md), gdy potrzebujesz kodu. Kod jest w środku.
 
 </details>
 
-<details>
-<summary><strong>Inny agent lub czat</strong> · pojedynczy plik Markdown</summary>
-
-```bash
-python3 tools/portable.py game-experience ../my-game/game-experience.md
-```
-
-Wskaż agentowi wygenerowany plik lub załącz [gotową wersję](portable/game-experience.md). Przy małym limicie kontekstu przekaż instrukcję SKILL.md i tylko potrzebny materiał z katalogu references.
-
-</details>
-
-**Wybór języka.** Domyślnie otrzymasz polską wersję. Dla angielskiej dodaj do polecenia `--lang en` lub otwórz [angielski przewodnik](README.en.md). Obie wersje mają te same nazwy skilli, dlatego w jednym miejscu instaluj jeden język.
-
-Eksport tworzy kopię i chroni istniejące pliki przed nadpisaniem. Aby zaktualizować skill, przygotuj nową kopię w osobnym folderze i porównaj zmiany. Aby podłączyć inny skill, zastąp `game-experience` nazwą jego katalogu, np. `game-playtest`.
-
-### 3. Sprawdź, czy agent używa instrukcji
+**Sprawdź, czy działa.** Wklej to zadanie w projekcie swojej gry.
 
 ```text
-Użyj game-experience. Podaj nazwę odczytanego pliku lub sekcji.
-Robot czasem nie skacze, gdy nacisnę przycisk tuż przed lądowaniem
-albo tuż po zejściu z platformy. Rozróżnij te przypadki.
-Przygotuj test, który wykryje podwójne wybicie. Nie zmieniaj kodu.
+Mój skok czasem nie działa tuż przy krawędzi i tuż przed lądowaniem.
+Znajdź przyczynę, napisz test, który teraz zawodzi, i popraw jedną rzecz.
+Pokaż wynik przy 30, 60 i 144 FPS.
 ```
 
-**Po czym poznać dobrą odpowiedź?** Agent rozróżni zapamiętanie wczesnego naciśnięcia od krótkiej tolerancji po zejściu z krawędzi. Wyjaśni, jak zużyć jedno naciśnięcie dokładnie raz. W kliencie z historią narzędzi sprawdź także odczyt plików. Sama trafna odpowiedź nie potwierdza aktywacji skilla.
+Dobra odpowiedź rozróżni te dwa przypadki i pokaże, że jedno naciśnięcie nie daje dwóch skoków.
 
-[Pełna instrukcja integracji i dokumentacja klientów](docs/compatibility.md) · [Scenariusze porównawcze](evals/README.md)
+## Który skill?
 
-## Kiedy przejść do następnego etapu?
+| Mówisz | Skill | Dostajesz |
+|---|---|---|
+| „Mam pomysł na grę, od czego zacząć?” | [game-prototype](skills/game-prototype/SKILL.md) | jedną grywalną scenę z decyzją i ponowną próbą |
+| „Gra działa, ale nudzi” | [game-experience](skills/game-experience/SKILL.md) | diagnozę, trzy pomysły i test, który może je obalić |
+| „Napisz porządny skok, cios albo combo” | [game-mechanics](skills/game-mechanics/SKILL.md) | sprawdzony kod z ustawionymi granicami czasu |
+| „Model nie mieści się w drzwiach” | [game-assets-3d](skills/game-assets-3d/SKILL.md) | kontrolę skali, materiałów, kolizji i animacji |
+| „Gra tnie przy wejściu do miasta” | [game-performance](skills/game-performance/SKILL.md) | pomiar i najdroższy element klatki |
+| „Czy ta poprawka coś zepsuła?” | [game-playtest](skills/game-playtest/SKILL.md) | powtarzalną próbę i raport z dowodami |
 
-| Etap | Co warto zobaczyć przed dalszą pracą |
+Budujesz własnego agenta? Wskaż mu [AGENTS.md](AGENTS.md). Opisuje wybór skilla, uprawnienia i warunki ukończenia pracy.
+
+## Jak pracuje agent
+
+<img src="docs/images/workflow.svg" alt="Odtwórz problem, napisz test, który zawodzi, zmień jedną rzecz i pokaż dowód. Nieudana próba wraca do zmiany." width="100%">
+
+Test powstaje przed poprawką i musi najpierw zawieść. Po dwóch nieudanych próbach agent zatrzymuje się i mówi, co wykluczył, zamiast zgadywać dalej.
+
+## Zagraj w demo
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/play-still.webp">
+  <img src="docs/images/play.webp" alt="Robot zbiera ogniwa pod prasą, paruje cios drona, uruchamia generatory i wbiega w bramę." width="100%">
+</picture>
+
+Fabryka to krótki poziom złożony z tych samych reguł, które dostaje twój agent. Dolna droga jest pewna, górna daje trzy ogniwa. Każdą regułę możesz wyłączyć w trakcie gry i od razu poczuć różnicę.
+
+```bash
+python3 -m http.server 8000
+```
+
+Uruchom to w folderze repozytorium i otwórz `http://localhost:8000/demo/`. Gra nie potrzebuje instalacji ani budowania.
+
+## Jaką grę zrobisz?
+
+Sześć oryginalnych światów, każdy zbudowany wokół jednej trudnej decyzji. Kliknij obraz, a dostaniesz opis pierwszej sceny, test pomysłu i prompt dla agenta.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="examples/worlds.md#zegar-i-ostrze"><img src="docs/images/world-duel.webp" alt="Zegar i ostrze. Pojedynek z kolosem z brązu, w którym obrona jest najlepszym atakiem."></a>
+
+**Zegar i ostrze.** Pojedynek z kolosem z brązu, w którym obrona jest najlepszym atakiem.
+
+*Odbić cios w ostatniej chwili i dostać okno na kontrę, czy zablokować pewnie i stracić pozycję?*
+</td>
+<td width="50%" valign="top">
+<a href="examples/worlds.md#uśpiona-maszyna"><img src="docs/images/world-explore.webp" alt="Uśpiona maszyna. Wędrówka przez dolinę, w której cel widać od pierwszej minuty, a drogę trzeba wymyślić."></a>
+
+**Uśpiona maszyna.** Wędrówka przez dolinę, w której cel widać od pierwszej minuty, a drogę trzeba wymyślić.
+
+*Iść grzbietem i widzieć więcej, czy rzeką i oszczędzić siły zwierzęcia?*
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="examples/worlds.md#mokra-linia"><img src="docs/images/world-race.webp" alt="Mokra linia. Nocne rajdy, w których najszybszy tor jazdy jest też najbardziej śliski."></a>
+
+**Mokra linia.** Nocne rajdy, w których najszybszy tor jazdy jest też najbardziej śliski.
+
+*Ściąć zakręt po kałuży i zyskać pół sekundy, czy pojechać szeroko i utrzymać przyczepność?*
+</td>
+<td width="50%" valign="top">
+<a href="examples/worlds.md#pęknięty-kręgosłup"><img src="docs/images/world-station.webp" alt="Pęknięty kręgosłup. Spacer po wraku stacji, gdzie światło słońca jest zarazem paliwem i zagrożeniem."></a>
+
+**Pęknięty kręgosłup.** Spacer po wraku stacji, gdzie światło słońca jest zarazem paliwem i zagrożeniem.
+
+*Naładować skafander w pełnym słońcu, czy zostać w cieniu i stracić tlen?*
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="examples/worlds.md#śnieg-pamięta"><img src="docs/images/world-stealth.webp" alt="Śnieg pamięta. Skradanka, w której zdradzają cię nie strażnicy, lecz własne ślady."></a>
+
+**Śnieg pamięta.** Skradanka, w której zdradzają cię nie strażnicy, lecz własne ślady.
+
+*Biec prosto po świeżym śniegu, czy nadłożyć drogi po lodzie, który nie zostawia śladów?*
+</td>
+<td width="50%" valign="top">
+<a href="examples/worlds.md#miasto-na-skorupie"><img src="docs/images/world-strategy.webp" alt="Miasto na skorupie. Budujesz miasto na grzbiecie żółwia, który sam wybiera, dokąd płynie."></a>
+
+**Miasto na skorupie.** Budujesz miasto na grzbiecie żółwia, który sam wybiera, dokąd płynie.
+
+*Dobudować młyn i nakarmić ludzi, czy zostawić ogród, dzięki któremu żółw omija sztormy?*
+</td>
+</tr>
+</table>
+
+*Grafika koncepcyjna wygenerowana przez AI. Pokazuje kierunek, nie gotowe gry. Prawdziwa rozgrywka z tego repozytorium to nagrania powyżej.*
+
+## Co jest w zestawie mechanik
+
+Jeden plik JavaScript bez zależności, [kit.mjs](skills/game-mechanics/scripts/kit.mjs).
+
+| Ruch | Walka | Wynik | Obraz | Pamięć |
+|---|---|---|---|---|
+| spóźniony i zapamiętany skok | fazy ciosu | seria | wyprzedzenie kamery | zapis z migracją |
+| regulowana wysokość | parowanie i blok | wynik zagrożony i zapisany | drgania z wyłącznikiem | duch rekordu |
+| wykrywanie szybkich obiektów | kolejka ataków wrogów | ocena precyzji | pauza trafienia | losowanie z ziarnem |
+| stały krok symulacji | bufor poleceń | gwarantowana nagroda | wygładzanie bez wpływu FPS | odtwarzanie wejść |
+
+```js
+const jump = createJump({ coyoteMs: 100, bufferMs: 100 });
+
+// w każdym kroku symulacji
+const r = jump.step({ now, grounded, pressed, held });
+if (r.jump) player.vy = -JUMP_SPEED;
+if (r.cut && player.vy < 0) player.vy *= jump.cutFactor;
+```
+
+[12 przepisów z pułapkami](skills/game-mechanics/references/recipes.md) · [Porty na Godot, Unity, Phaser i Three.js](skills/game-mechanics/references/engines.md)
+
+> [!NOTE]
+> Zestaw i demo mają testy automatyczne. Klasa C# dla Unity jest skompilowana i sprawdzona poza silnikiem. Kod dla Godota i podłączenia w silnikach nie były jeszcze uruchamiane, o czym mówi status przy każdym porcie.
+
+## Biblioteka technik
+
+| Katalog | Pomoże, gdy chcesz |
 |---|---|
-| Prototyp | Nowy gracz rozumie cel, wykonuje ruch i umie ponowić próbę bez pomocy autora. |
-| Grywalny fragment (vertical slice) | Jedna krótka scena łączy docelowy wygląd, sterowanie, dźwięk, pauzę i wynik na sprzęcie gracza. |
-| Produkcja | Dodanie kolejnego poziomu nie wymaga przepisywania zasad. Stare zapisy nadal działają. |
-| Wersja do wydania | Gra uruchamia się poza edytorem po czystej instalacji. Znasz ograniczenia i sposób powrotu do poprzedniej wersji. |
-
-### Pięć zasad, które chronią projekt przed kosztownymi poprawkami
-
-- **Najpierw decyzja gracza.** W strategii wybierz jeden dylemat ekonomiczny. W grze logicznej zacznij od jednego układu, który można rozwiązać i cofnąć.
-- **Jedna zmiana na próbę.** Zachowaj tę samą trasę, urządzenie i ustawienia. Jeśli zmienisz kamerę i fizykę naraz, trudno będzie ustalić przyczynę poprawy.
-- **Oddziel reguły od efektów.** Wynik ustala logika gry. Wyłączenie animacji lub dźwięku nie może zmienić liczby trafień ani nagród.
-- **Projektuj powrót po błędzie.** Umożliwiaj przerwanie, wznowienie i ponowienie. Sprawdź, czy zapis po aktualizacji zachowuje postęp.
-- **Przed wydaniem sprawdź gotową kompilację.** Zacznij od czystej instalacji na docelowym sprzęcie. Zapisz wersję, wyniki i znane ograniczenia. Sprawdź prawa do modeli, tekstur i dźwięków.
+| [20 mechanik](skills/game-experience/references/mechaniki.md) | dać graczowi ciekawszą decyzję |
+| [20 technik game feel](skills/game-experience/references/game-feel.md) | poprawić sterowanie i kamerę |
+| [20 zasad walki](skills/game-experience/references/combat.md) | uczynić starcie czytelnym |
+| [20 zasad progresji](skills/game-experience/references/progression.md) | zachęcić do powrotu bez presji |
+| [20 technik realizmu 3D](skills/game-experience/references/realizm-3d.md) | poprawić światło, materiały i skalę |
+| [8 procedur pracy](skills/game-experience/references/iteration.md) | przejść od szkicu do prezentacji |
 
 <details>
 <summary><strong>Skopiuj brief do własnej gry</strong></summary>
 
 ```text
-Gra i platforma: […]
-Silnik, wersja i katalog gry: […]
-Co gracz powinien zrobić w pierwszej minucie: […]
-Co obecnie przeszkadza: […]
-Co musi pozostać bez zmian: […]
-Tryb pracy: pomysły / audyt / wdrożenie
-Warunek odbioru: […]
-
-Dobierz skill do problemu. Oddziel obserwacje od hipotez.
-Przy wdrożeniu najpierw odtwórz problem, potem wykonaj najmniejszą
-poprawkę i powtórz próbę. Podaj wynik przed i po, zmienione pliki
-i czego nie udało się sprawdzić.
+Gra i platforma:
+Silnik, wersja i katalog gry:
+Co gracz robi w pierwszej minucie:
+Co przeszkadza i jak to odtworzyć:
+Co musi pozostać bez zmian:
+Tryb: projekt / audyt / wdrożenie
+Po czym poznamy, że jest dobrze:
 ```
 
 </details>
 
-## Biblioteka technik
-
-| Katalog | Co w nim znajdziesz |
-|---|---|
-| [20 mechanik gry](skills/game-experience/references/mechaniki.md) | Decyzje, ryzyko, serie, skróty i odkrywanie |
-| [20 technik game feel](skills/game-experience/references/game-feel.md) | Kamera, sterowanie, skok i reakcje |
-| [20 technik realizmu 3D](skills/game-experience/references/realizm-3d.md) | Światło, materiały, głębia i skala |
-| [20 zasad walki](skills/game-experience/references/combat.md) | Kontakt, obrona, odrzut i czas reakcji |
-| [20 zasad progresji](skills/game-experience/references/progression.md) | Kolekcje, nagrody i dobrowolne wyzwania |
-| [8 procedur pracy agenta](skills/game-experience/references/iteration.md) | Od pierwszej sceny do recenzji i demonstracji |
-
-## Warsztat testowy
-
 <details>
 <summary><strong>Porównaj płynność dwóch wersji gry</strong></summary>
 
-Uruchom w głównym katalogu repozytorium.
+Zapisz czasy klatek z profilera do dwóch plików CSV z nagłówkiem `run,frame_ms` i takimi samymi nazwami prób.
 
 ```bash
 python3 tools/frames.py examples/before.csv examples/after.csv
 ```
 
-| Próba | P95 przed | P95 po | Zmiana |
-|---|---:|---:|---:|
-| 1 | 14 ms | 12 ms | −14,29% |
-| 2 | 15 ms | 13 ms | −13,33% |
-| 3 | 16 ms | 14 ms | −12,50% |
-
-To dane syntetyczne. P95 to czas, którego nie przekracza co najmniej 95% klatek w próbie. Im mniej milisekund, tym lepiej. Sprawdź również maksymalny czas klatki, bo pojedyncze przycięcie może zniknąć w statystyce P95.
-
-Dla własnych pomiarów przygotuj dwa pliki CSV z nagłówkiem `run,frame_ms`. Każdy wiersz opisuje jedną klatkę, np. `run-1,16.7`. Użyj tych samych identyfikatorów prób w obu plikach. Skrypt porównuje dostarczone pomiary. Do ich zebrania użyj profilera gry.
+Dostaniesz medianę, P95 i najgorszą klatkę dla każdej próby. P95 to czas, w którym mieści się 95% klatek. Pliki w `examples` są syntetyczne i służą do nauki narzędzia.
 
 </details>
 
 <details>
-<summary><strong>Sprawdź strukturę biblioteki, eksport i obliczenia</strong></summary>
+<summary><strong>Uruchom testy repozytorium</strong></summary>
 
 ```bash
+node --test
 python3 tools/check.py
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests
 ```
 
-Te polecenia testują bibliotekę. Sprawdzenie konkretnej gry wymaga osobnego uruchomienia i prób na urządzeniu docelowym.
+`python3 tools/capture.py` nagrywa animacje od nowa. Wymaga pakietów playwright i Pillow.
 
 </details>
 
 ---
 
-[Źródła i decyzje projektowe](docs/research.md) · [Zasady współpracy](CONTRIBUTING.md) · [Zaproponuj technikę](.github/ISSUE_TEMPLATE/technique.md)
+[Sześć światów](examples/worlds.md) · [Przykładowy projekt poziomu](examples/factory.md) · [Źródła](docs/research.md) · [Próby porównawcze](evals/README.md) · [Współpraca](CONTRIBUTING.md) · [Zaproponuj technikę](.github/ISSUE_TEMPLATE/technique.md)

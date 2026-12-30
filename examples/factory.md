@@ -1,6 +1,6 @@
 # Testowy poziom • Fabryka
 
-**Brief.** W grze platformowej robot ma dotrzeć do bramy. Gracz wybiera bezpieczny pomost albo szybszą drogę przez prasę. Próba trwa około minuty. To projekt poziomu i kryteria odbioru, bez gotowego silnika.
+**Brief.** W grze platformowej robot ma dotrzeć do bramy. Gracz wybiera bezpieczny pomost albo szybszą drogę przez prasę. Próba trwa około minuty. To projekt poziomu i kryteria odbioru. Gotową wersję w przeglądarce znajdziesz w [demo](../demo/index.html), a jej zasady bez grafiki w [sim.mjs](../demo/sim.mjs).
 
 ## Zbuduj jeden fragment
 

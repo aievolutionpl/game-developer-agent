@@ -1,6 +1,6 @@
 ---
 name: game-assets-3d
-description: Review 3D assets before import. Use for GLB and glTF models, scale, PBR materials, collision, animation, levels of detail and texture budgets.
+description: Review 3D assets before import into a game. Use when a model is the wrong size, rotated, black, clips through walls or loses animation, and for GLB, glTF, FBX, PBR materials, collision, levels of detail and texture budgets.
 ---
 
 # From source asset to test scene
@@ -12,3 +12,16 @@ description: Review 3D assets before import. Use for GLB and glTF models, scale,
 5. Build a simple collider with open passages. Enable collision overlays. Walk through doors, along walls and up stairs. Check the trailing camera. Preserve rigs, clips and sockets for animated models.
 6. Optimize one copy first. Compare LOD silhouettes, shimmer, draw cost and memory. Test compression on the target device. Revert atlasing or merging if it breaks animation, independent variants or culling.
 7. Report format, scale, collision and performance separately for each asset. List blockers and unrun checks. A valid file can still import incorrectly.
+
+## Verdict
+
+```text
+Asset and purpose:  [file, where it stands in the game]
+Format:             [validator errors and warnings, or “not run”]
+Scale:              [measured size, reference, difference]
+Collision:          [door, wall, stairs, camera]
+Animation:          [clips before and after]
+Cost:               [triangles, textures, draw calls]
+Rights:             [creator, licence, what is missing]
+Decision:           accept / fix / reject, with one reason
+```

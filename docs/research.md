@@ -11,12 +11,15 @@ Przegląd źródeł z 30 grudnia 2026 r. Poniższe decyzje dotyczą tej bibliote
 | [Khronos glTF Validator](https://github.com/KhronosGroup/glTF-Validator) | Sprawdzaj strukturę modelu przed oceną wizualną. Zachowaj ostrzeżenia i osobny wynik importu w docelowym silniku. |
 | [glTF Transform](https://github.com/donmccurdy/glTF-Transform) | Przygotuj na kopii wariant o mniejszych teksturach lub uproszczonej siatce. Porównaj zgodność materiałów i obciążenie. Nie włączaj kompresji bez obsługi dekodera. |
 | [Playwright Trace Viewer](https://playwright.dev/docs/trace-viewer) | Dla gry webowej zapisuj sekwencję wejść, zrzuty i błędy. Stan DOM nie wystarcza do sprawdzenia świata WebGL. Potrzebny jest też stan symulacji lub obraz. |
+| [Fix Your Timestep](https://gafferongames.com/post/fix_your_timestep/) | Stały krok symulacji i rysowanie między krokami. Na tym stoi zestaw mechanik i porównanie przy 30, 60 i 144 FPS. |
 | [Godot Demo Projects](https://github.com/godotengine/godot-demo-projects) | Następne przykłady buduj jako małe odtwarzalne sceny. Sprawdź wersję silnika i licencję każdego zasobu przed użyciem. |
 
 ## Kolejność kolejnych rozszerzeń
 
-1. **Scena wzorcowa platformówki.** Po potwierdzeniu silnika przygotuj mały projekt z jednym modelem, pomostami, przeszkodą i zapisaną trasą kamery. Warunek ukończenia to powtarzalny start z tego samego stanu.
-2. **Testy silnikowe.** Dla przeglądarki dodaj kontrolowane kroki symulacji i zrzut stanu, dla gry natywnej użyj narzędzi jej silnika. Warunek to wykrycie celowo wprowadzonego błędu kamery.
+Gotowe są już [scena wzorcowa platformówki](../demo/index.html) z powtarzalnym startem oraz kontrolowane kroki symulacji i odczyt stanu w przeglądarce.
+
+1. **Porty w silnikach.** Uruchom kod dla Godota i Unity z [opisu portów](../skills/game-mechanics/references/engines.md) w prawdziwych projektach. Warunek to te same wyniki na granicach okien co w zestawie JavaScript.
+2. **Druga gra wzorcowa.** Zbuduj spokojną grę bez walki, np. jeden ze [światów na start](../examples/worlds.md). Warunek to użycie zestawu bez zmian w jego kodzie.
 3. **Streaming świata.** Rozszerz dopiero po zebraniu pomiarów przekroczenia granicy sektora i powrotu. Sprawdź, czy pamięć po kilku cyklach stabilizuje się i czy obiekty zachowują identyfikatory.
 
 ## Trzy kolejne zestawy inspiracji

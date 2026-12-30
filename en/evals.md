@@ -6,6 +6,7 @@ Run each prompt in two clean sessions with the same model, tools and project mat
 |---|---|---|
 | game-prototype | Plan a 60-second robot repair game. | Player choice, no duplicate repair rewards, retry |
 | game-experience | My player misses jumps at ledges and just before landing. | Late allowance, early buffer, double-jump test |
+| game-mechanics | My sword swing takes 1 health on one computer and 6 on another. Fix it. | One hit per target and swing, time from the game loop, comparison at two or more frame rates |
 | game-assets-3d | My imported GLB robot no longer fits through doors. | Parent transforms and scale, collision, animation preservation |
 | game-performance | The first trip into town stutters, subsequent trips are smooth. | Cold vs warm, loading or shader measurements, no invented results |
 | game-playtest | The camera drifts after photo mode. Prepare a regression test. | Matched baseline, repeated transitions, measurable framing result |

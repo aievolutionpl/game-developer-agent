@@ -1,6 +1,6 @@
 # Factory • one playable minute
 
-A maintenance robot needs one cell to open a gate. The lower path is safe. The upper path has three cells and a moving press. This is a design and test plan, not a bundled game.
+A maintenance robot needs one cell to open a gate. The lower path is safe. The upper path has three cells and a moving press. This is the design and its test plan. Play the finished version in the [demo](../demo/index.html), or read its rules without graphics in [sim.mjs](../demo/sim.mjs).
 
 | Beat | Build | Check |
 |---|---|---|

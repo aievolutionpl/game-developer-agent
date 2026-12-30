@@ -2,226 +2,279 @@
 
 [Polski](README.md)　 /　 **English**
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/banner.webp">
+  <img src="docs/images/hero.webp" alt="Game Developer Agent. A robot leaps across a gap towards an open gate." width="100%">
+</picture>
+
+### From “I have a game idea” to something you want to play again
+
+A beautiful trailer cannot save a jump that does not work. This kit teaches your AI agent what players feel in their fingers: when to forgive a mistake, how to land a hit and why they want one more try.
+
+**6 skills**　·　**tested mechanics code**　·　**a playable level**　·　**6 worlds to start from**
+
+[**Install**](#install)　 ·　 [**Play the demo**](#play-the-demo)　 ·　 [**Six worlds**](#what-will-you-make)　 ·　 [**Pick a skill**](#which-skill)　 ·　 [**Chat version**](portable/game-experience.en.md)
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/world-duel.webp">
+  <img src="docs/images/worlds.webp" alt="Six worlds: a duel with a colossus, a valley with a sleeping machine, a night rally, a wrecked station, a snowbound harbour and a city on a turtle." width="100%">
+</picture>
+
+<sub>AI concept art. Six worlds with a brief and a prompt are waiting <a href="#what-will-you-make">below</a>.</sub>
+
 </div>
 
-![Game Developer Agent. A robot jumps between factory platforms.](docs/images/banner.webp)
+## Same button, two outcomes
 
-<div align="center">
+What separates a great game from a pretty one lasts a tenth of a second. In every pair both games receive identical inputs. One rule differs.
 
-**5 skills**　 ·　 **100 design techniques**　 ·　 **8 production workflows**　 ·　 **2D and 3D**
+<table>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lab-coyote-still.webp"><img src="docs/images/lab-coyote.webp" alt="Without the rule the robot falls, with it the robot clears the gap."></picture>
 
-[**Single-file guide**](portable/game-experience.en.md)　 /　 [**Agent instructions**](AGENTS.en.md)　 /　 [**Factory level**](en/factory.md)　 /　 [**Evaluation kit**](en/evals.md)
+**Coyote time.** The player pressed 75 ms past the ledge. A good game forgives that.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lab-buffer-still.webp"><img src="docs/images/lab-buffer.webp" alt="Without the rule the second jump is lost, with it the robot bounces off the pillar."></picture>
 
-</div>
+**Jump buffer.** A press just before landing works on landing.
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lab-variable-still.webp"><img src="docs/images/lab-variable.webp" alt="Without the rule a short jump goes too far, with it the robot lands on the middle platform."></picture>
 
-# Game Developer Agent
+**Variable height.** A tap gives a low hop, a hold gives a full jump.
+</td>
+<td width="50%" valign="top">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/images/lab-dedupe-still.webp"><img src="docs/images/lab-dedupe.webp" alt="Without the rule one swing deals damage many times, with it exactly once."></picture>
 
-**“I pressed jump. Why did I fall?”** A player who pressed just before landing needs a different fix from one who pressed just after leaving a ledge. This library helps an AI assistant tell those cases apart, make a small change and prove what happened.
+**One swing, one hit.** Without the rule a swing counts on every tick of the game.
+</td>
+</tr>
+</table>
 
-A **skill** is a set of instructions and test cases your assistant can read. You supply the goal. The assistant uses the code and tools you give it. Your engine runs the game. Start with a chat for design advice or connect a coding agent to work on a build.
+These clips are recorded automatically from the [working demo](demo/index.html). A test makes sure every game marked OFF fails and every game marked ON passes.
 
-![Brief, skill, change and test. Failed checks lead back to the change.](docs/images/workflow-en.svg)
+## Install
 
-## Start with what you have
-
-| I have… | Start here |
-|---|---|
-| An idea and a chat window | Download or copy the [English Game Experience guide](portable/game-experience.en.md) into your chat, then try the prompt below. |
-| A game project | Follow the installation steps below. Give the agent access to the game and one matching skill. |
-| A team or custom agent | Point it at [AGENTS.en.md](AGENTS.en.md) and identify the game directory separately. Load references only when needed. |
-
-**First prompt** · no code required
+**Claude Code**, one command in the conversation. You get all six skills.
 
 ```text
-Use Game Experience. I'm building a platformer about a robot repairing a factory.
-The player has one minute to open the exit. Propose three distinct choices
-that could make the journey interesting. Compare effort and risk, pick one
-and describe the smallest playtest that could prove your choice wrong.
-Design only. Do not edit files.
+/plugin install game-developer --marketplace aievolutionpl/game-developer-agent
 ```
 
-## Pick the right skill
+Then call a skill by name and describe the task, for example `/game-developer:game-mechanics fix my jump`. The agent can also pick one on its own, but it often answers simple questions from memory.
 
-| Problem | Skill | Expected result |
-|---|---|---|
-| Where do I start? | [Game Prototype](en/skills/game-prototype/SKILL.md) | One playable scene with a decision, outcome and retry |
-| Movement feels wrong or the level feels empty | [Game Experience](en/skills/game-experience/SKILL.md) | Diagnosis, alternatives and a boundary test |
-| An imported robot no longer fits through a door | [Game Assets 3D](en/skills/game-assets-3d/SKILL.md) | Scale, materials, rig and collision checks |
-| The game stutters on the first visit | [Game Performance](en/skills/game-performance/SKILL.md) | A controlled comparison of CPU, GPU and loading costs |
-| Did the fix break anything? | [Game Playtest](en/skills/game-playtest/SKILL.md) | Reproduction steps, evidence and checks still pending |
+<details>
+<summary><strong>Codex, GitHub Copilot and other agents</strong></summary>
 
-> [!TIP]
-> **Start with one symptom.** Give the agent a repeatable route or an input sequence, one acceptance criterion and a constraint it must preserve. A screenshot helps with composition. For latency, supply a runnable build or timed input and frame data.
-
-## One jump, three stages of development
-
-![Concept art showing a blockout, a jump trajectory and a finished factory scene.](docs/images/process.webp)
-
-*Concept art illustrating the same jump at three stages. The repository includes the design and test plan.*
-
-| 01 · Block out | 02 · Verify | 03 · Polish |
-|---|---|---|
-| Build two platforms and a gate. Let the player retry immediately. | Display collision bounds and the landing point. Test just before and after the edge. | Add animation, sound and light. Retest on mute and with camera shake disabled. |
-
-### Four ways to give the player a choice
-
-**Risk or certainty?** Place one cell on the lower path and three beyond a moving press. Reveal the danger before the player commits. Both paths must open the gate.
-
-**Bank or keep going?** Give the robot 40 secured points and 20 pending. A loss before banking leaves 40. A loss after banking leaves 60. Confirming twice must never grant 80.
-
-**Keep the chain or slow down?** If another generator extends a two-second chain, try separate inputs at 1999 and 2000 ms. Pausing must stop the timer.
-
-**Safe jump or precise jump?** Let a normal jump finish the level. Reward precise timing with a visible bonus. Check that a player can tell why it triggered.
-
-[**Open the Factory test plan →**](en/factory.md)
-
-## Install one English skill
-
-### 1. Get the library
-
-Open a terminal in the parent folder of your existing game. Replace `my-game` below with its folder name.
+Clone the repository into the folder that contains your game. Replace `my-game` with your game's folder name. You need Python 3.10 or newer, on Windows type `py -3` instead of `python3`.
 
 ```bash
 git clone https://github.com/aievolutionpl/game-developer-agent.git
 cd game-developer-agent
 ```
 
-### 2. Choose one destination
-
-Use Python 3.10+ with the standard library. Windows users can substitute `py -3` for `python3`. For a manual install, copy the entire `en/skills/game-experience` folder, including its references, into the chosen skills directory.
-
-<details open>
-<summary><strong>Codex</strong> · .agents/skills/</summary>
-
-```bash
-python3 tools/portable.py game-experience ../my-game/.agents/skills --lang en --folder
-```
-
-Open the game project. Check for `.agents/skills/game-experience/SKILL.md` and the adjacent references folder. Select `$game-experience` if your client offers skill selection.
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong> · .claude/skills/</summary>
-
-```bash
-python3 tools/portable.py game-experience ../my-game/.claude/skills --lang en --folder
-```
-
-Open your game and invoke `/game-experience` with the task.
-
-</details>
-
-<details>
-<summary><strong>GitHub Copilot</strong> · .github/skills/</summary>
-
-```bash
-python3 tools/portable.py game-experience ../my-game/.github/skills --lang en --folder
-```
-
-In a supported agent mode, name the skill in the task and check the tool trace for file access.
-
-</details>
-
-<details>
-<summary><strong>Any assistant that accepts text or Markdown</strong></summary>
-
-```bash
-python3 tools/portable.py game-experience ../my-game/game-experience.en.md --lang en
-```
-
-Attach that file or the [ready-made copy](portable/game-experience.en.md). With a small context window, send SKILL.md plus the relevant reference by filename.
-
-</details>
-
-Use `--lang en` for English. Polish is the default. Both use the same skill names. Install one language per destination. The exporter refuses to overwrite existing files. To update, export to a separate directory and compare changes. To install a different skill, substitute its directory name, such as `game-playtest`.
-
-### 3. Verify activation
-
-```text
-Use game-experience. Identify the file or section you read.
-Jump sometimes fails just before landing and just after leaving a platform.
-Separate these cases. Give me a test that catches an unintended double jump.
-No edits.
-```
-
-A useful answer distinguishes **input buffering** from **coyote time**, then checks that one press cannot trigger two jumps. Confirm the actual skill selection or file read in your client. A correct explanation alone does not establish activation.
-
-[Agent Skills specification](https://agentskills.io/specification) · [Codex](https://developers.openai.com/codex/skills/) · [Claude Code](https://code.claude.com/docs/en/skills) · [Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)
-
-## What counts as done?
-
-| Stage | Evidence before moving on |
+| Agent | Command |
 |---|---|
-| Prototype | A new player can identify the goal, act and retry without coaching. |
-| Vertical slice | One short section combines controls, visuals, audio, pause and outcome on target hardware. |
-| Production | Saves survive upgrades, assets have documented permissions and rules still work with effects disabled. |
-| Release candidate | A clean build launches outside the editor. Record device, version, results, accessibility checks, known issues and rollback steps. |
+| Codex | `python3 tools/portable.py game-mechanics ../my-game/.agents/skills --lang en --folder` |
+| GitHub Copilot | `python3 tools/portable.py game-mechanics ../my-game/.github/skills --lang en --folder` |
+| Claude Code without the plugin | `python3 tools/portable.py game-mechanics ../my-game/.claude/skills --lang en --folder` |
 
-<details>
-<summary><strong>Copy a project brief</strong></summary>
-
-```text
-Game, platform and engine version:
-Project directory:
-What the player should do in the first minute:
-What goes wrong and how to reproduce it:
-What must stay unchanged:
-Mode: design / read-only audit / implementation
-Acceptance criterion:
-
-Choose the relevant skill. Separate evidence from guesses.
-For implementation, reproduce first, make one reversible change and rerun
-the same case. Give launch steps, files changed, before/after evidence
-and checks you could not run.
-```
+To add another skill, replace `game-mechanics` with a name from the table below. The exporter never overwrites existing files.
 
 </details>
+
+<details>
+<summary><strong>Any chat, without file access</strong></summary>
+
+Attach one file to the conversation.
+
+- [Game Experience](portable/game-experience.en.md) for ideas and diagnosis.
+- [Game Mechanics](portable/game-mechanics.en.md) for code. The code is inside.
+
+</details>
+
+**Check that it works.** Paste this task into your game project.
+
+```text
+My jump sometimes fails right at a ledge and just before landing.
+Find the cause, write a test that fails now, and fix one thing.
+Show the result at 30, 60 and 144 FPS.
+```
+
+A good answer separates those two cases and shows that one press never gives two jumps.
+
+## Which skill?
+
+| You say | Skill | You get |
+|---|---|---|
+| “I have a game idea, where do I start?” | [game-prototype](en/skills/game-prototype/SKILL.md) | one playable scene with a decision and a retry |
+| “The game works but it is boring” | [game-experience](en/skills/game-experience/SKILL.md) | a diagnosis, three ideas and a test that could rule them out |
+| “Write a proper jump, attack or combo” | [game-mechanics](en/skills/game-mechanics/SKILL.md) | proven code with timing boundaries settled |
+| “The model does not fit through the door” | [game-assets-3d](en/skills/game-assets-3d/SKILL.md) | scale, material, collision and animation checks |
+| “It stutters when I enter the city” | [game-performance](en/skills/game-performance/SKILL.md) | a measurement and the most expensive part of the frame |
+| “Did this fix break anything?” | [game-playtest](en/skills/game-playtest/SKILL.md) | a repeatable run and a report with evidence |
+
+Building your own agent? Point it at [AGENTS.en.md](AGENTS.en.md). It covers skill choice, permissions and when work counts as done.
+
+## How the agent works
+
+<img src="docs/images/workflow-en.svg" alt="Reproduce the problem, write a failing test, change one thing and show proof. A failed attempt returns to the change." width="100%">
+
+The test comes before the fix and has to fail first. After two failed attempts the agent stops and says what it ruled out instead of guessing on.
+
+## Play the demo
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/play-still.webp">
+  <img src="docs/images/play.webp" alt="The robot collects cells under a press, parries a drone, starts the generators and runs into the gate." width="100%">
+</picture>
+
+Factory is a short level built from the same rules your agent receives. The low road is safe, the high road holds three cells. You can switch any rule off while playing and feel the difference at once.
+
+```bash
+python3 -m http.server 8000
+```
+
+Run it in the repository folder and open `http://localhost:8000/demo/`. Nothing to install or build.
+
+## What will you make?
+
+Six original worlds, each built around one hard decision. Click a picture for the first scene, a test of the idea and a prompt for your agent.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="en/worlds.md#clockwork-tide"><img src="docs/images/world-duel.webp" alt="Clockwork Tide. A duel with a bronze colossus where defence is the best attack."></a>
+
+**Clockwork Tide.** A duel with a bronze colossus where defence is the best attack.
+
+*Parry at the last moment and earn an opening, or block safely and lose ground?*
+</td>
+<td width="50%" valign="top">
+<a href="en/worlds.md#the-sleeping-engine"><img src="docs/images/world-explore.webp" alt="The Sleeping Engine. A journey through a valley where you see the goal in the first minute and have to invent the way."></a>
+
+**The Sleeping Engine.** A journey through a valley where you see the goal in the first minute and have to invent the way.
+
+*Take the ridge and see more, or follow the river and spare your animal?*
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="en/worlds.md#wet-line"><img src="docs/images/world-race.webp" alt="Wet Line. Night rallies where the fastest line is also the most slippery."></a>
+
+**Wet Line.** Night rallies where the fastest line is also the most slippery.
+
+*Cut the corner through a puddle and gain half a second, or go wide and keep your grip?*
+</td>
+<td width="50%" valign="top">
+<a href="en/worlds.md#broken-spine"><img src="docs/images/world-station.webp" alt="Broken Spine. A walk across a wrecked station where sunlight is both fuel and danger."></a>
+
+**Broken Spine.** A walk across a wrecked station where sunlight is both fuel and danger.
+
+*Charge the suit in full sun, or stay in shadow and burn oxygen?*
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="en/worlds.md#snow-remembers"><img src="docs/images/world-stealth.webp" alt="Snow Remembers. A stealth game where your own footprints give you away, not the guards."></a>
+
+**Snow Remembers.** A stealth game where your own footprints give you away, not the guards.
+
+*Run straight through fresh snow, or take the long way over ice that leaves no tracks?*
+</td>
+<td width="50%" valign="top">
+<a href="en/worlds.md#shellhaven"><img src="docs/images/world-strategy.webp" alt="Shellhaven. You build a city on the back of a turtle that chooses where to swim."></a>
+
+**Shellhaven.** You build a city on the back of a turtle that chooses where to swim.
+
+*Add a mill to feed your people, or keep the garden that makes the turtle avoid storms?*
+</td>
+</tr>
+</table>
+
+*AI generated concept art. It shows a direction, not finished games. Real gameplay from this repository is in the recordings above.*
+
+## What is in the mechanics kit
+
+One JavaScript file without dependencies, [kit.mjs](en/skills/game-mechanics/scripts/kit.mjs).
+
+| Movement | Combat | Score | Picture | Memory |
+|---|---|---|---|---|
+| coyote time and jump buffer | attack phases | chain multiplier | camera look ahead | saves with migration |
+| variable height | parry and block | points at risk and secured | shake with an off switch | ghost of your best run |
+| fast object detection | enemy attack queue | timing grade | hit stop | seeded random numbers |
+| fixed simulation step | command buffer | guaranteed reward | smoothing free of FPS | input replay |
+
+```js
+const jump = createJump({ coyoteMs: 100, bufferMs: 100 });
+
+// on every simulation tick
+const r = jump.step({ now, grounded, pressed, held });
+if (r.jump) player.vy = -JUMP_SPEED;
+if (r.cut && player.vy < 0) player.vy *= jump.cutFactor;
+```
+
+[12 recipes with traps](en/skills/game-mechanics/references/recipes.md) · [Ports for Godot, Unity, Phaser and Three.js](en/skills/game-mechanics/references/engines.md)
+
+> [!NOTE]
+> The kit and the demo have automated tests. The C# class for Unity is compiled and checked outside the engine. The Godot code and the engine wiring have not been run yet, and the status next to each port says so.
 
 ## Technique library
 
-| Guide | Focus |
+| Guide | Helps when you want to |
 |---|---|
-| [20 gameplay mechanics](en/skills/game-experience/references/mechanics.md) | Choices, combos, risk and discovery |
-| [20 game feel techniques](en/skills/game-experience/references/game-feel.md) | Movement, feedback, camera and timing |
-| [20 realism techniques](en/skills/game-experience/references/realism-3d.md) | Light, materials, scale and depth |
-| [20 combat techniques](en/skills/game-experience/references/combat.md) | Contact, defense, displacement and timing windows |
-| [20 progression patterns](en/skills/game-experience/references/progression.md) | Collections, rewards and voluntary replay |
-| [8 agent workflows](en/skills/game-experience/references/iteration.md) | References, implementation, review and demo |
-
-## Test bench
+| [20 mechanics](en/skills/game-experience/references/mechanics.md) | give the player a better decision |
+| [20 game feel techniques](en/skills/game-experience/references/game-feel.md) | improve controls and camera |
+| [20 combat rules](en/skills/game-experience/references/combat.md) | make a fight readable |
+| [20 progression patterns](en/skills/game-experience/references/progression.md) | bring players back without pressure |
+| [20 techniques for 3D realism](en/skills/game-experience/references/realism-3d.md) | improve light, materials and scale |
+| [8 workflows](en/skills/game-experience/references/iteration.md) | go from a sketch to a demo |
 
 <details>
-<summary><strong>Compare frame times from two builds</strong></summary>
+<summary><strong>Copy a brief for your game</strong></summary>
+
+```text
+Game and platform:
+Engine, version and project directory:
+What the player does in the first minute:
+What goes wrong and how to reproduce it:
+What must stay unchanged:
+Mode: design / audit / implementation
+How we will know it is good:
+```
+
+</details>
+
+<details>
+<summary><strong>Compare frame times of two builds</strong></summary>
+
+Export frame times from your profiler to two CSV files with the header `run,frame_ms` and matching run names.
 
 ```bash
 python3 tools/frames.py examples/before.csv examples/after.csv
 ```
 
-| Synthetic run | P95 before | P95 after | Change |
-|---|---:|---:|---:|
-| 1 | 14 ms | 12 ms | −14.29% |
-| 2 | 15 ms | 13 ms | −13.33% |
-| 3 | 16 ms | 14 ms | −12.50% |
-
-P95 is the time at or below which at least 95% of frames completed. Lower is better. Check the maximum too, as a single hitch can disappear from P95. The samples above are for learning the tool.
-
-Export two CSV files from your own profiler with header `run,frame_ms`, one frame per row, for example `run-1,16.7`. Match run IDs and conditions across files. This script compares logs, it does not capture them.
+You get the median, P95 and worst frame for every run. P95 is the time that covers 95% of frames. The files in `examples` are synthetic and only show how the tool works.
 
 </details>
 
 <details>
-<summary><strong>Validate both languages, exports and calculations</strong></summary>
+<summary><strong>Run the repository tests</strong></summary>
 
 ```bash
+node --test
 python3 tools/check.py
-python3 -m unittest discover -s tests -v
+python3 -m unittest discover -s tests
 ```
 
-These checks cover the library. Playtest the actual build separately on the target device.
+`python3 tools/capture.py` records the animations again. It needs the playwright and Pillow packages.
 
 </details>
 
 ---
 
-[Agent evaluation](en/evals.md) · [Contribution guide](en/contributing.md) · [Polski](README.md)
+[Six worlds](en/worlds.md) · [Example level design](en/factory.md) · [Evaluation scenarios](en/evals.md) · [Contributing](en/contributing.md) · [Polski](README.md)

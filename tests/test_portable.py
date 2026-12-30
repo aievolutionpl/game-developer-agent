@@ -34,8 +34,15 @@ class PortableTests(unittest.TestCase):
                 markdown(value)
 
     def test_snapshot(self):
-        path = SKILLS.parent / "portable" / "game-experience.md"
-        self.assertEqual(path.read_text(encoding="utf8"), markdown("game-experience"))
+        for name in ("game-experience", "game-mechanics"):
+            path = SKILLS.parent / "portable" / f"{name}.md"
+            self.assertEqual(path.read_text(encoding="utf8"), markdown(name))
+
+    def test_code_travels_with_the_skill(self):
+        self.assertIn("export function createJump", markdown("game-mechanics"))
+        with tempfile.TemporaryDirectory() as tmp:
+            dest = export("game-mechanics", tmp, True)
+            self.assertTrue((dest / "scripts" / "kit.mjs").is_file())
 
 
 class LanguageTests(unittest.TestCase):
@@ -73,8 +80,15 @@ class LanguageTests(unittest.TestCase):
                     export(name, tmp, True, lang='pl')
 
     def test_english_snapshot(self):
-        path = SKILLS.parent / 'portable' / 'game-experience.en.md'
-        self.assertEqual(path.read_text(encoding='utf8'), markdown('game-experience', 'en'))
+        for name in ('game-experience', 'game-mechanics'):
+            path = SKILLS.parent / 'portable' / f'{name}.en.md'
+            self.assertEqual(path.read_text(encoding='utf8'), markdown(name, 'en'))
+
+    def test_same_code_in_both_languages(self):
+        from tools.portable import ROOTS
+        for path in ROOTS['pl'].glob('*/scripts/*'):
+            twin = ROOTS['en'] / path.relative_to(ROOTS['pl'])
+            self.assertEqual(path.read_bytes(), twin.read_bytes(), f'Copy {path.name} to {twin}')
 
     def test_invalid_language(self):
         with self.assertRaises(ValueError):

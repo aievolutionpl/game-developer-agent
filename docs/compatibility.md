@@ -6,11 +6,11 @@
 |---|---|
 | Czat z obsługą plików lub tekstu | Wklej lub załącz [samodzielny Game Experience](../portable/game-experience.md), następnie podaj cel i materiały. |
 | Agent z dostępem do plików, np. Codex | Dla Codex skopiuj cały folder game-experience do .agents/skills/ projektu lub wskaż [SKILL.md](../skills/game-experience/SKILL.md) oraz katalog references obok niego. Gdy klient obsługuje import Agent Skills, użyj całego folderu. |
-| Claude Code | Umieść folder game-experience w .claude/skills/ projektu. |
+| Claude Code | Najprościej jako wtyczka. Wpisz `/plugin install game-developer-pl --marketplace aievolutionpl/game-developer-agent`. Dostajesz wszystkie skille i aktualizacje. Możesz też umieścić folder skilla w .claude/skills/ projektu. |
 | GitHub Copilot z obsługą skilli | Umieść folder game-experience w .github/skills/ projektu. |
 | Własny agent lub małe okno kontekstu | Przekaż treść SKILL.md oraz treść wybranych plików references z ich nazwami. Zachowaj instrukcje systemowe i uprawnienia narzędzi swojego środowiska. |
 
-Bez odczytu plików samo podanie ścieżki lub adresu prywatnego repo nie wystarcza. Wybierz [wersję polską](../portable/game-experience.md) lub [angielską](../portable/game-experience.en.md). Agent potrzebuje miejsca na treść i zadanie. Eksport nie dodaje silnika gry, dostępu do komputera, funkcji pracy w tle ani obsługi obrazu.
+Bez odczytu plików samo podanie ścieżki lub adresu prywatnego repo nie wystarcza. Wybierz [wersję polską](../portable/game-experience.md) lub [angielską](../portable/game-experience.en.md). Gdy potrzebujesz kodu, weź [Game Mechanics](../portable/game-mechanics.md), jeden plik razem z zestawem funkcji. Agent potrzebuje miejsca na treść i zadanie. Eksport nie dodaje silnika gry, dostępu do komputera, funkcji pracy w tle ani obsługi obrazu.
 
 ## Eksport z katalogu głównego
 

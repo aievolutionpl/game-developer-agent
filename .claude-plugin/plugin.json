@@ -1,0 +1,8 @@
+{
+  "name": "game-developer-pl",
+  "version": "2.0.0",
+  "description": "Sześć skilli do budowania, poprawiania i testowania gier, z przetestowanym kodem mechanik.",
+  "author": { "name": "AI Evolution Polska", "url": "https://github.com/aievolutionpl" },
+  "homepage": "https://github.com/aievolutionpl/game-developer-agent",
+  "keywords": ["gamedev", "game-design", "platformer", "playtest", "agent-skills"]
+}

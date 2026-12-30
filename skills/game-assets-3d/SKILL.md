@@ -1,6 +1,6 @@
 ---
 name: game-assets-3d
-description: Sprawdzaj modele 3D przed importem do gry. Używaj do GLB, glTF, skali budynków, materiałów PBR, kolizji, poziomów szczegółowości i budżetu tekstur.
+description: Sprawdzaj modele 3D przed importem do gry. Używaj, gdy model jest za duży, obrócony, czarny, przenika przez ściany albo gubi animacje, oraz przy GLB, glTF, FBX, materiałach PBR, kolizjach, LOD i budżecie tekstur. Review 3D game assets for scale, materials, collision, rigs and texture budgets.
 ---
 
 # Od modelu źródłowego do sceny testowej
@@ -12,3 +12,16 @@ description: Sprawdzaj modele 3D przed importem do gry. Używaj do GLB, glTF, sk
 5. Przygotuj prosty collider i zachowaj otwory przejść. Włącz podgląd kolizji. Przejdź przez drzwi, wzdłuż ściany i po schodach. Sprawdź kamerę od tyłu. Dla modeli animowanych zachowaj szkielet, klipy i nazwy gniazd.
 6. Zoptymalizuj najpierw jedną kopię. Porównaj sylwetkę kolejnych LOD, migotanie, koszt rysowania i zużycie pamięci. Zweryfikuj po kompresji na urządzeniu docelowym. Jeśli atlas lub łączenie siatek zrywa animacje, niezależne warianty albo culling, wycofaj tę operację.
 7. Zwróć werdykt dla każdego modelu. Podaj wynik walidacji formatu, skali, kolizji i wydajności oddzielnie. Wymień blokery oraz próby niewykonane. Brak błędów formatu nie gwarantuje poprawnego importu.
+
+## Werdykt
+
+```text
+Model i cel:   [plik, gdzie stoi w grze]
+Format:        [błędy i ostrzeżenia walidatora albo „nie uruchomiono”]
+Skala:         [zmierzony wymiar, wzorzec, różnica]
+Kolizje:       [drzwi, ściana, schody, kamera]
+Animacje:      [klipy przed i po]
+Koszt:         [trójkąty, tekstury, wywołania rysowania]
+Prawa:         [autor, licencja, czego brakuje]
+Decyzja:       przyjąć / poprawić / odrzucić, z jednym powodem
+```

@@ -1,6 +1,6 @@
 ---
 name: game-performance
-description: Diagnozuj przycięcia gry, skoki czasu klatki, problemy z pamięcią i streamingiem. Stosuj przy spadkach FPS, porównywaniu wersji, strojeniu LOD lub optymalizacji scen 3D.
+description: Diagnozuj przycięcia gry, skoki czasu klatki, rosnącą pamięć i streaming. Używaj przy spadkach FPS, porównywaniu wersji, strojeniu LOD lub optymalizacji scen 3D, także gdy użytkownik mówi tylko, że gra tnie albo laguje. Diagnose stutter, low FPS, frame time spikes, memory growth and loading hitches.
 ---
 
 # Znajdź koszt jednej zmiany
@@ -20,3 +20,18 @@ description: Diagnozuj przycięcia gry, skoki czasu klatki, problemy z pamięci�
 4. Wprowadź jedną odwracalną zmianę. W mieście sprawdź pomijanie zasłoniętych brył, w otwartym terenie zacznij od odległości detalu. Nie dziel obiektów wyłącznie według materiału, jeśli jedna widoczna część wymusza renderowanie całej sceny.
 5. Zbierz co najmniej trzy pary przebiegów A/B, zmieniaj kolejność startową. Na każdy przebieg zachowaj tę samą długość trasy i pełną serię czasów klatek w ms. Porównaj mediany, P95 i najgorsze skoki. Raportuj osobno pamięć i jakość obrazu. Użyj narzędzia tools/frames.py z repozytorium, jeśli jest dostępne. Bez niego oblicz P95 przez zaokrąglenie 0,95 × liczba próbek w górę i użycie tej pozycji w posortowanej próbie, licząc od 1.
 6. Zachowaj zmianę, jeśli osiąga cel bez utraty czytelności. Jeżeli wynik mieści się w rozrzucie powtórzeń, zaznacz niepewność. Przywróć przełączniki diagnostyczne. Nie obiecuj wzrostu FPS bez danych.
+
+## Zanim zmierzysz
+
+Sprawdź, czy gra nie przyspiesza razem z monitorem. Jeśli wynik rozgrywki zależy od FPS, najpierw napraw krok symulacji według game-mechanics. Inaczej porównujesz dwie różne gry.
+
+## Raport
+
+```text
+Budżet klatki:    [ms przy docelowym FPS]
+Trasa i warunki:  [identyczne dla A i B]
+Mediana / P95 / maks.:  [A i B, po trzy próby]
+Najdroższy element:     [z profilera, CPU albo GPU]
+Zmiana i jej koszt:     [co zyskujesz, co widać gorzej]
+Pewność:                [poza rozrzutem prób czy w nim]
+```
