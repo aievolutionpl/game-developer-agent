@@ -124,7 +124,7 @@ Budujesz własnego agenta? Wskaż mu [AGENTS.md](AGENTS.md). Opisuje wybór skil
 
 <img src="docs/images/realism.webp" alt="Ten sam warsztat dwa razy. Po lewej szare bryły, po prawej skrzynie, beczki i regał z materiałami, światłem i cieniem." width="100%">
 
-Jedna scena w przeglądarce, po lewej same kształty, po prawej to, co dodaje skill. Beczki, regał, skrzynka na narzędzia, lampa, ściana i podłoga to darmowe skany z [Poly Haven](https://polyhaven.com), które agent sam znajduje i pobiera. Pomarańczową skrzynię zbudował w Blenderze [krótki przepis](skills/game-assets-3d/assets/reactor-crate.py).
+Jedna scena w przeglądarce, po lewej same kształty, po prawej to, co dodaje skill. Beczki, regał, skrzynka na narzędzia, lampa, ściana i podłoga to darmowe modele i tekstury z [Poly Haven](https://polyhaven.com), które agent sam znajduje i pobiera. Pomarańczową skrzynię zbudował w Blenderze [krótki przepis](skills/game-assets-3d/assets/reactor-crate.py).
 
 - **Pobiera legalnie.** Tylko licencja CC0. Autor i źródło trafiają do pliku z podziękowaniami.
 - **Mierzy każdy model.** Regał z tego obrazka miał w pliku 21 metrów wysokości. Narzędzie wykryło to i podało poprawną skalę.

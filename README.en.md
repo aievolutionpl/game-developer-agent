@@ -124,7 +124,7 @@ Building your own agent? Point it at [AGENTS.en.md](AGENTS.en.md). It covers ski
 
 <img src="docs/images/realism.webp" alt="The same workshop twice. Grey shapes on the left, crates, barrels and a shelf with materials, light and shadow on the right." width="100%">
 
-One scene in a browser, bare shapes on the left, what the skill adds on the right. The barrels, shelf, toolbox, lamp, wall and floor are free scans from [Poly Haven](https://polyhaven.com) that the agent finds and downloads by itself. The orange crate was built in Blender by [a short recipe](en/skills/game-assets-3d/assets/reactor-crate.py).
+One scene in a browser, bare shapes on the left, what the skill adds on the right. The barrels, shelf, toolbox, lamp, wall and floor are free models and textures from [Poly Haven](https://polyhaven.com) that the agent finds and downloads by itself. The orange crate was built in Blender by [a short recipe](en/skills/game-assets-3d/assets/reactor-crate.py).
 
 - **Downloads legally.** CC0 only. Author and source go into a credits file.
 - **Measures every model.** The shelf in this picture was 21 metres tall in its file. The tool noticed and gave the right scale.
