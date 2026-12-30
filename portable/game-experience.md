@@ -29,7 +29,14 @@ Czytaj tylko potrzebne sekcje. Ścieżki licz od katalogu tego pliku. W wersji j
 6. **Zweryfikuj.** Przy problemach ze sterowaniem rozdziel czas od wejścia do zmiany stanu i od zmiany stanu do widocznej reakcji. Zmieniaj jeden parametr naraz. Sprawdź granice okien czasowych przy 30, 60 i 120 FPS, gdy środowisko pozwala. Nie utożsamiaj symulacji z pomiarem urządzenia. Wybierz próby z katalogu. Porównaj ten sam scenariusz przed i po zmianie. Sprawdź sukces, błąd, ponowienie, pauzę i przypadek graniczny. Uruchom dostępne testy projektu i rozgrywkę, jeśli możliwa. Oddziel wynik automatyczny od wrażeń gracza. Nie przypisuj zmianom wzrostu zaangażowania bez danych.
 7. **Oddaj wynik zgodnie z trybem.** W projekcie podaj przebieg i kryteria testu. W audycie uporządkuj problemy według wpływu i wskaż dowód, poprawkę oraz próbę kontrolną. Po wdrożeniu podaj jak zagrać, co zmieniono, wyniki i ograniczenia. Pisz krótko, bez pełnego katalogu, chyba że użytkownik go zamówił.
 
-Przykład dla swobodnej jazdy po wyspie. Pokaż wieżę portową ponad dachami i boczny przejazd widoczny na zakręcie. Pozwól spokojnie dojechać główną drogą. Sprawdź, czy skrót prowadzi do tego samego celu i czy po pomyłce da się zawrócić bez resetu. Zachowaj rzeczywisty układ ulic, jeśli gra odwzorowuje mapę.
+## Od prototypu do wydania
+
+- **Prototyp.** Określ gracza, urządzenie, jedną decyzję i mierzalny warunek sukcesu. Użyj prostych brył. Sprawdź, czy nowy gracz rozpoznaje cel i umie powtórzyć próbę bez objaśniania przez autora.
+- **Przekrój gry (vertical slice).** Doprowadź jeden krótki fragment do docelowej jakości. Połącz sterowanie, oprawę, dźwięk, pauzę i wynik. Ustal budżet wydajności dla docelowego urządzenia. Rozwijaj zawartość po sprawdzeniu tego fragmentu.
+- **Produkcja.** Oddziel parametry od kodu. Ustal, kto może zmieniać stan wyniku i zapisu. Stosuj stabilne identyfikatory, wersjonuj zapis i sprawdź migrację na kopii. Dla zasobów udokumentuj pochodzenie i zakres użycia.
+- **Kandydat do wydania.** Sprawdź czystą instalację poza edytorem, start bez starego zapisu, aktualizację, odzyskanie kontroli po utracie fokusu, czytelność na małym ekranie i opcje ograniczenia ruchu. Zapisz wersję, urządzenie, wyniki, znane ograniczenia i sposób powrotu do działającej wersji. Brak testu oznacz wprost. Nie publikuj bez polecenia.
+
+Dobierz kryteria do gatunku. Dla platformówki sprawdź granicę lądowania. Dla strategii zweryfikuj, że zapis i wczytanie odtwarzają stan tury. Dla gry logicznej upewnij się, że po cofnięciu ruchu można wciąż ukończyć układ. Dla gry bez punktacji zachowaj możliwość samodzielnego wyznaczenia celu.
 
 ## combat.md
 
@@ -66,7 +73,7 @@ Jedno uderzenie, nieruchomy cel, ściana. Najpierw wyłącz efekty. Rozegraj pud
 
 # Game feel. Od objawu do testu
 
-Numeracja odpowiada [20 kartom Jessiki Daniels](https://x.com/Jessica74087045/status/2137682677822079089). Wartości początkowe dostrój do gatunku i urządzenia. Testy i przykład Jersey są rozwinięciem tych wskazówek.
+Numeracja odpowiada [20 kartom Jessiki Daniels](https://x.com/Jessica74087045/status/2137682677822079089). Wartości początkowe dostrój do gatunku i urządzenia. Testy i przykład kamery są rozwinięciem tych wskazówek.
 
 ## Ruch i kamera
 
@@ -97,11 +104,9 @@ Numeracja odpowiada [20 kartom Jessiki Daniels](https://x.com/Jessica74087045/st
 19. **Punkt powrotu.** Rozwiń zasadę 14 z katalogu mechanik. Wznawiaj tuż przed pierwszą decyzją. Razem odtwórz fazę platform, stan przeciwników i umiejętności gracza. W pięciu próbach zmierz także czas od porażki do kolejnej decyzji, wliczając dojście. Wyklucz obrażenia przed odzyskaniem sterowania.
 20. **Pokaż, sprawdź, zmień warunek.** Naucz jednej czynności bez ryzyka. Powtórz ją bez podpowiedzi. Potem zmień tylko jeden warunek, zachowując sterowanie. Sprawdź, czy gracz może wywnioskować przyczynę błędu.
 
-## Przykład zastosowania w Jersey 3D
+## Próba kamery w platformówce
 
-Na zakręcie w porcie porównaj tę samą trasę z wyprzedzeniem kamery i bez. Zmierz czas od pierwszej czytelnej widoczności rozwidlenia do skrętu. Odrzuć zmianę, jeśli kamera wchodzi w fasadę, oscyluje po zawróceniu lub poprawia ręczny kadr. Przy przejściu spacer → fotografia → lot usuń poprzedni offset i oczekujące wejścia, zachowaj kierunek patrzenia. Sprawdź powrót również przy ograniczonym ruchu kamery.
-
-Przykładowa misja fotograficzna według pkt 20. Najpierw pokaż przykładowy kadr portu. Potem poproś o samodzielne ujęcie drugiego nabrzeża. W trzeciej próbie zmień wyłącznie stan symulowanego pływu. Pozwól odtworzyć warunki bez czekania. Przy ocenie sprawdzaj widoczność obiektu, aby zdjęcie zza ściany nie zostało zaliczone.
+Porównaj skok z wyprzedzeniem kamery i bez niego. Zmierz czas od zobaczenia miejsca lądowania do ostatniego momentu wybicia. Zawróć na krawędzi. Odrzuć ustawienie, jeśli kamera oscyluje, ukrywa platformę albo wywołuje niepotrzebne przesunięcie po zatrzymaniu. Powtórz przy ograniczonym ruchu kamery.
 
 ## iteration.md
 
@@ -130,6 +135,17 @@ Inspiracja i numeracja według [karuzeli Aia](https://x.com/Aiazujeta/status/213
 2. **Zabezpiecz wynik lub graj dalej.** Rozdziel pulę tymczasową od zapisanej. Pozwól ją zachować przed kolejną próbą. Przegraj po wypłacie i sprawdź, czy znika tylko nowa pula. Wyklucz stawki pieniężne.
 3. **Seria.** Odnawiaj czas i podnoś mnożnik po każdym poprawnym zdarzeniu. Zacznij od 2 s, pokaż wygasanie. Sprawdź trafienia tuż przed i po granicy oraz zatrzymanie czasu na pauzie.
 4. **Precyzja w czasie.** Nagródź zwykłą akcję i daj premię za perfekcyjną. Przetestuj okno 100 ms mierzone zegarem symulacji. Porównaj wczesne, celne i późne wejście przy różnych FPS. Zapewnij opcję poszerzenia okna.
+
+### Jak wdrożyć pierwsze cztery mechaniki
+
+Cztery plansze [DailyAIObserver](https://x.com/DailyAIObserver/status/2138249692953927884) podpisane przez [Gognę](https://x.com/gognaa/status/2137959034422776174) rozwijają te same decyzje. Poniżej przykładowe parametry i testy, które można dostosować do gatunku. Najpierw wdrażaj jedną regułę.
+
+| Reguła | Przykład w grze | Warunek odrzucenia |
+|---|---|---|
+| Ryzyko i nagroda | Dolny pomost daje 1 ogniwo. Na górnym widać 3 ogniwa i ruchomą przeszkodę. Obie drogi prowadzą do tej samej bramy. | Nie widać zagrożenia przed wyborem lub dolna trasa nigdy nie wystarcza do ukończenia rundy. |
+| Zabezpiecz wynik | Masz 40 zapisanych punktów i 20 tymczasowych. W terminalu przenieś 20 do zapisu albo kontynuuj. Rozliczaj tylko raz dla danego identyfikatora transakcji. | Porażka przed zapisem pozostawia inną wartość niż 40, po zapisie inną niż 60 albo dwa kliknięcia wypłacają 80. |
+| Seria | Zdarzenie w chwili 0 otwiera serię. Następne przed upływem 2000 ms zwiększa mnożnik do limitu i odnawia czas. Od 2000 ms zacznij od ×1. | Niezależne próby przy 1999 i 2000 ms dają taki sam mnożnik. Pauza lub duplikat zdarzenia zmienia wynik. |
+| Precyzja | Zwykła poprawna akcja daje 1 punkt. Premia daje łącznie 3, gdy bezwzględna różnica czasu wejścia i sygnału wynosi najwyżej 50 ms. | Przy odchyleniu ±50 ms brakuje premii lub przy ±51 ms nadal ją widać. Sprawdź znak różnicy i ustawienia dostępności. |
 
 ## Strategie
 
@@ -183,9 +199,9 @@ Krytyczna adaptacja [kart Jacoba Rodriego](https://x.com/jacobrodri_/status/2138
 19. **Chwila przewagi.** Zapowiedz koniec czasowej zdolności. Zweryfikuj, czy po wygaśnięciu gracz ma bezpieczny ruch.
 20. **Opieka.** Daj postaci pozytywną reakcję na wizytę. Nie karz za nieobecność. Po długiej przerwie pokaż przyjazne wznowienie.
 
-## Przykład eksploracji
+## Przykład w grze logicznej
 
-Zaproponuj dyptyk fotograficzny tego samego portu przy dwóch stanach wody. Po pierwszej fotografii pozostaw w albumie zarys brakującego kadru i dobrowolną wskazówkę. Pozwól przestawić symulowany czas bez czekania. Przetestuj odwrotną kolejność pływów, dwa identyczne ujęcia, zasłonięty widok, zapis po pierwszej fotografii i powrót bez sieci. Mierz ukończenie pary i przypadkowe zaliczenia. Dłuższa sesja sama w sobie nie świadczy o lepszej grze.
+Po ułożeniu obwodu odblokuj opcjonalną próbę z mniejszą liczbą przewodów. Pokaż własne rozwiązanie obok najlepszego wyniku. Pozwól powrócić do wcześniejszej planszy bez utraty odblokowanych etapów. Sprawdź przerwę w połowie układania, cofnięcie ruchu i ponowne wczytanie zapisu.
 
 ## realizm-3d.md
 
@@ -214,8 +230,8 @@ Kolejność według [20 kart wluha](https://x.com/cryptowluha/status/21382671825
 19. **Prędkość.** Ogranicz rozmycie ruchu do tła w szybkich przejazdach. Zapewnij wyłącznik i profil ograniczonego ruchu. Sprawdź hamowanie, znaki oraz HUD.
 20. **Krawędzie.** Dopasuj szerokość fazy do materiału i skali. Daleko zastąp detal geometrii normalnymi. Sprawdź refleks pod kątem i zmianę poziomu detalu.
 
-## Próba kontrolna Jersey 3D
+## Próba kontrolna w hali produkcyjnej
 
-W St Helier porównaj techniki 1 i 10 osobno. W St Aubin zatrzymaj kamerę przy slipie i zmień poziom wody dla 3 i 16. W Gorey przejdź od spaceru do lotu dla 5 i 11. Zachowaj przebieg dróg, skalę i ręcznie dopasowane elewacje. Nie przypisuj symulacji dokładności pomiaru terenowego.
+Zablokuj ekspozycję i odtwórz przejazd kamery obok metalowych maszyn. Najpierw sprawdź odbicia na obudowach, potem emisję paneli i kontakt podstawy z podłożem. Wyłączaj pojedyncze efekty. Upewnij się, że zmiana nie ukrywa krawędzi ruchomego pomostu.
 
 Dla każdego wariantu zapisz urządzenie, rozdzielczość, ustawienia, czas rozgrzewki i trzy powtórzenia tej samej trasy. Porównaj medianę i P95 czasu klatki w ms, pamięć oraz artefakty. Gdy koszt przekracza budżet projektu, obniż koszt efektu lub cofnij go. Przy braku pomiaru oznacz wynik jako hipotezę.

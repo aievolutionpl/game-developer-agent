@@ -23,8 +23,8 @@ Kolejność według [20 kart wluha](https://x.com/cryptowluha/status/21382671825
 19. **Prędkość.** Ogranicz rozmycie ruchu do tła w szybkich przejazdach. Zapewnij wyłącznik i profil ograniczonego ruchu. Sprawdź hamowanie, znaki oraz HUD.
 20. **Krawędzie.** Dopasuj szerokość fazy do materiału i skali. Daleko zastąp detal geometrii normalnymi. Sprawdź refleks pod kątem i zmianę poziomu detalu.
 
-## Próba kontrolna Jersey 3D
+## Próba kontrolna w hali produkcyjnej
 
-W St Helier porównaj techniki 1 i 10 osobno. W St Aubin zatrzymaj kamerę przy slipie i zmień poziom wody dla 3 i 16. W Gorey przejdź od spaceru do lotu dla 5 i 11. Zachowaj przebieg dróg, skalę i ręcznie dopasowane elewacje. Nie przypisuj symulacji dokładności pomiaru terenowego.
+Zablokuj ekspozycję i odtwórz przejazd kamery obok metalowych maszyn. Najpierw sprawdź odbicia na obudowach, potem emisję paneli i kontakt podstawy z podłożem. Wyłączaj pojedyncze efekty. Upewnij się, że zmiana nie ukrywa krawędzi ruchomego pomostu.
 
 Dla każdego wariantu zapisz urządzenie, rozdzielczość, ustawienia, czas rozgrzewki i trzy powtórzenia tej samej trasy. Porównaj medianę i P95 czasu klatki w ms, pamięć oraz artefakty. Gdy koszt przekracza budżet projektu, obniż koszt efektu lub cofnij go. Przy braku pomiaru oznacz wynik jako hipotezę.

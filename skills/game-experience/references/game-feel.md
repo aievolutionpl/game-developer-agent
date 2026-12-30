@@ -1,6 +1,6 @@
 # Game feel. Od objawu do testu
 
-Numeracja odpowiada [20 kartom Jessiki Daniels](https://x.com/Jessica74087045/status/2137682677822079089). Wartości początkowe dostrój do gatunku i urządzenia. Testy i przykład Jersey są rozwinięciem tych wskazówek.
+Numeracja odpowiada [20 kartom Jessiki Daniels](https://x.com/Jessica74087045/status/2137682677822079089). Wartości początkowe dostrój do gatunku i urządzenia. Testy i przykład kamery są rozwinięciem tych wskazówek.
 
 ## Ruch i kamera
 
@@ -31,8 +31,6 @@ Numeracja odpowiada [20 kartom Jessiki Daniels](https://x.com/Jessica74087045/st
 19. **Punkt powrotu.** Rozwiń zasadę 14 z katalogu mechanik. Wznawiaj tuż przed pierwszą decyzją. Razem odtwórz fazę platform, stan przeciwników i umiejętności gracza. W pięciu próbach zmierz także czas od porażki do kolejnej decyzji, wliczając dojście. Wyklucz obrażenia przed odzyskaniem sterowania.
 20. **Pokaż, sprawdź, zmień warunek.** Naucz jednej czynności bez ryzyka. Powtórz ją bez podpowiedzi. Potem zmień tylko jeden warunek, zachowując sterowanie. Sprawdź, czy gracz może wywnioskować przyczynę błędu.
 
-## Przykład zastosowania w Jersey 3D
+## Próba kamery w platformówce
 
-Na zakręcie w porcie porównaj tę samą trasę z wyprzedzeniem kamery i bez. Zmierz czas od pierwszej czytelnej widoczności rozwidlenia do skrętu. Odrzuć zmianę, jeśli kamera wchodzi w fasadę, oscyluje po zawróceniu lub poprawia ręczny kadr. Przy przejściu spacer → fotografia → lot usuń poprzedni offset i oczekujące wejścia, zachowaj kierunek patrzenia. Sprawdź powrót również przy ograniczonym ruchu kamery.
-
-Przykładowa misja fotograficzna według pkt 20. Najpierw pokaż przykładowy kadr portu. Potem poproś o samodzielne ujęcie drugiego nabrzeża. W trzeciej próbie zmień wyłącznie stan symulowanego pływu. Pozwól odtworzyć warunki bez czekania. Przy ocenie sprawdzaj widoczność obiektu, aby zdjęcie zza ściany nie zostało zaliczone.
+Porównaj skok z wyprzedzeniem kamery i bez niego. Zmierz czas od zobaczenia miejsca lądowania do ostatniego momentu wybicia. Zawróć na krawędzi. Odrzuć ustawienie, jeśli kamera oscyluje, ukrywa platformę albo wywołuje niepotrzebne przesunięcie po zatrzymaniu. Powtórz przy ograniczonym ruchu kamery.

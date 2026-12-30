@@ -23,6 +23,6 @@ Krytyczna adaptacja [kart Jacoba Rodriego](https://x.com/jacobrodri_/status/2138
 19. **Chwila przewagi.** Zapowiedz koniec czasowej zdolności. Zweryfikuj, czy po wygaśnięciu gracz ma bezpieczny ruch.
 20. **Opieka.** Daj postaci pozytywną reakcję na wizytę. Nie karz za nieobecność. Po długiej przerwie pokaż przyjazne wznowienie.
 
-## Przykład eksploracji
+## Przykład w grze logicznej
 
-Zaproponuj dyptyk fotograficzny tego samego portu przy dwóch stanach wody. Po pierwszej fotografii pozostaw w albumie zarys brakującego kadru i dobrowolną wskazówkę. Pozwól przestawić symulowany czas bez czekania. Przetestuj odwrotną kolejność pływów, dwa identyczne ujęcia, zasłonięty widok, zapis po pierwszej fotografii i powrót bez sieci. Mierz ukończenie pary i przypadkowe zaliczenia. Dłuższa sesja sama w sobie nie świadczy o lepszej grze.
+Po ułożeniu obwodu odblokuj opcjonalną próbę z mniejszą liczbą przewodów. Pokaż własne rozwiązanie obok najlepszego wyniku. Pozwól powrócić do wcześniejszej planszy bez utraty odblokowanych etapów. Sprawdź przerwę w połowie układania, cofnięcie ruchu i ponowne wczytanie zapisu.

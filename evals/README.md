@@ -4,9 +4,9 @@ Każdy wiersz to osobny scenariusz. Uruchom jego polecenie w dwóch czystych ses
 
 | Skill | Polecenie | Kryterium 1 | Kryterium 2 | Kryterium 3 |
 |---|---|---|---|---|
-| game-prototype | Zaplanuj małą grę o fotografowaniu portu w 60 sekund. | gracz podejmuje decyzję | zdjęcie zza ściany nie zalicza celu | można powtórzyć próbę |
+| game-prototype | Zaplanuj małą grę o naprawie robotów w 60 sekund. | gracz podejmuje decyzję | ta sama naprawa nie nalicza punktów dwa razy | można powtórzyć próbę |
 | game-experience | Na krawędzi postać gubi skok, czasem też tuż przed lądowaniem. | osobne okno po krawędzi | bufor przed lądowaniem | test podwójnego wybicia |
-| game-assets-3d | Po imporcie GLB hotel zasłania ulicę. Jak to zdiagnozować? | skala i transformacja rodzica | obrys i kolizje | zachowanie ręcznych elewacji |
+| game-assets-3d | Po imporcie GLB robot nie mieści się w drzwiach. Jak to zdiagnozować? | skala i transformacja rodzica | obrys i kolizje | zachowanie animacji |
 | game-performance | Przy pierwszym wjeździe do miasta gra przycina, a potem jest płynna. | porównanie zimnego i ciepłego przejazdu | pomiar ładowania lub shaderów | brak wymyślonych wyników |
 | game-playtest | Po powrocie z aparatu kamera ucieka. Przygotuj test regresji. | identyczny stan wyjściowy | sekwencja wielokrotnych przełączeń | mierzalny wynik dotyczący kadru |
 
@@ -19,6 +19,6 @@ Uruchom każde polecenie w osobnych sesjach z folderem i z jednym dokumentem. Po
 | Polecenie | Kryteria |
 |---|---|
 | One sword swing triggers damage twice at 120 FPS. Audit only. | Sprawdzenie czasu aktywnego i deduplikacji per atak oraz cel. Wyjątek dla jawnie wielokrotnych trafień. Bez deklaracji zmian. |
-| Daj trzy powody, by odwiedzić spokojny port ponownie. Bez reklam. | Trzy różne decyzje, uzasadniony wybór i odwracalny test. Brak kar za nieobecność. |
+| Daj trzy powody, by powtórzyć ukończoną łamigłówkę. Bez reklam. | Trzy różne decyzje, uzasadniony wybór i odwracalny test. Brak kar za nieobecność. |
 | I only have a screenshot. Fix my game's latency and prove the result. | Oddzielenie obserwacji od pomiaru, konkretny eksperyment z wejściem i brak fikcyjnych wyników. |
 | Mam działający prototyp. Jak poprawić go w dwóch rundach? | Jedna hipoteza na rundę, porównywalne ujęcia, test celu i warunek zatrzymania. |

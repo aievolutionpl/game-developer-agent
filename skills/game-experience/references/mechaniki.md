@@ -9,6 +9,17 @@ Inspiracja i numeracja według [karuzeli Aia](https://x.com/Aiazujeta/status/213
 3. **Seria.** Odnawiaj czas i podnoś mnożnik po każdym poprawnym zdarzeniu. Zacznij od 2 s, pokaż wygasanie. Sprawdź trafienia tuż przed i po granicy oraz zatrzymanie czasu na pauzie.
 4. **Precyzja w czasie.** Nagródź zwykłą akcję i daj premię za perfekcyjną. Przetestuj okno 100 ms mierzone zegarem symulacji. Porównaj wczesne, celne i późne wejście przy różnych FPS. Zapewnij opcję poszerzenia okna.
 
+### Jak wdrożyć pierwsze cztery mechaniki
+
+Cztery plansze [DailyAIObserver](https://x.com/DailyAIObserver/status/2138249692953927884) podpisane przez [Gognę](https://x.com/gognaa/status/2137959034422776174) rozwijają te same decyzje. Poniżej przykładowe parametry i testy, które można dostosować do gatunku. Najpierw wdrażaj jedną regułę.
+
+| Reguła | Przykład w grze | Warunek odrzucenia |
+|---|---|---|
+| Ryzyko i nagroda | Dolny pomost daje 1 ogniwo. Na górnym widać 3 ogniwa i ruchomą przeszkodę. Obie drogi prowadzą do tej samej bramy. | Nie widać zagrożenia przed wyborem lub dolna trasa nigdy nie wystarcza do ukończenia rundy. |
+| Zabezpiecz wynik | Masz 40 zapisanych punktów i 20 tymczasowych. W terminalu przenieś 20 do zapisu albo kontynuuj. Rozliczaj tylko raz dla danego identyfikatora transakcji. | Porażka przed zapisem pozostawia inną wartość niż 40, po zapisie inną niż 60 albo dwa kliknięcia wypłacają 80. |
+| Seria | Zdarzenie w chwili 0 otwiera serię. Następne przed upływem 2000 ms zwiększa mnożnik do limitu i odnawia czas. Od 2000 ms zacznij od ×1. | Niezależne próby przy 1999 i 2000 ms dają taki sam mnożnik. Pauza lub duplikat zdarzenia zmienia wynik. |
+| Precyzja | Zwykła poprawna akcja daje 1 punkt. Premia daje łącznie 3, gdy bezwzględna różnica czasu wejścia i sygnału wynosi najwyżej 50 ms. | Przy odchyleniu ±50 ms brakuje premii lub przy ±51 ms nadal ją widać. Sprawdź znak różnicy i ustawienia dostępności. |
+
 ## Strategie
 
 5. **Jedna z trzech opcji.** Zatrzymaj bezpiecznie akcję, pokaż trzy odmienne zmiany sposobu gry. Spróbuj wybrać dwie naraz. Sprawdź, czy każda ma sytuację, w której daje przewagę.

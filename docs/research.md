@@ -15,7 +15,7 @@ Przegląd źródeł z 30 grudnia 2026 r. Poniższe decyzje dotyczą tej bibliote
 
 ## Kolejność kolejnych rozszerzeń
 
-1. **Scena wzorcowa portu.** Po potwierdzeniu silnika przygotuj mały projekt z jednym modelem, schodami, wodą i zapisaną trasą kamery. Warunek ukończenia to powtarzalny start z tego samego stanu.
+1. **Scena wzorcowa platformówki.** Po potwierdzeniu silnika przygotuj mały projekt z jednym modelem, pomostami, przeszkodą i zapisaną trasą kamery. Warunek ukończenia to powtarzalny start z tego samego stanu.
 2. **Testy silnikowe.** Dla przeglądarki dodaj kontrolowane kroki symulacji i zrzut stanu, dla gry natywnej użyj narzędzi jej silnika. Warunek to wykrycie celowo wprowadzonego błędu kamery.
 3. **Streaming świata.** Rozszerz dopiero po zebraniu pomiarów przekroczenia granicy sektora i powrotu. Sprawdź, czy pamięć po kilku cyklach stabilizuje się i czy obiekty zachowują identyfikatory.
 
@@ -28,3 +28,7 @@ Przegląd źródeł z 30 grudnia 2026 r. Poniższe decyzje dotyczą tej bibliote
 | [wluha](https://x.com/cryptowluha/status/2136446577828856049) | 8 procedur od prostego prototypu do prezentacji. Zastąpiliśmy instrukcje dla jednego modelu kryteriami zakończenia zadania. | Czy agent wykonał próbę, czy tylko opisał plan? |
 
 To autorskie adaptacje ilustracji. Nie traktujemy deklaracji o czasie produkcji, zużyciu tokenów ani wpływie na utrzymanie graczy jako wyników badań. Niektóre karty pogłębiają istniejące mechaniki. Liczba wpisów nie oznacza liczby niezależnych efektów.
+
+## Od ilustracji do testu
+
+[Wpis DailyAIObserver](https://x.com/DailyAIObserver/status/2138249692953927884) zapowiada 20 kart. W załącznikach widoczne były cztery plansze podpisane przez [Gognę](https://x.com/gognaa/status/2137959034422776174). Te tematy już występowały w katalogu. W [mechanikach](../skills/game-experience/references/mechaniki.md) uzupełniliśmy je o warunki odrzucenia zmiany, test podwójnej wypłaty i granice czasu. Przykład w [Fabryce](../examples/factory.md) pokazuje, jak sprawdzać każdą regułę osobno.

@@ -5,7 +5,7 @@ description: Sprawdzaj modele 3D przed importem do gry. Używaj do GLB, glTF, sk
 
 # Od modelu źródłowego do sceny testowej
 
-1. Zapisz autora, źródło, uprawnienia do wykorzystania, wersję, identyfikator obiektu i cel importu. Przy nieznanych prawach oznacz ograniczenie przed dystrybucją. Pracuj na kopii. Zachowaj oryginał, powiązania fasad oraz identyfikatory używane w zapisach.
+1. Zapisz autora, źródło, uprawnienia do wykorzystania, wersję, identyfikator obiektu i cel importu. Przy nieznanych prawach oznacz ograniczenie przed dystrybucją. Pracuj na kopii. Zachowaj oryginał, powiązania materiałów oraz identyfikatory używane w zapisach.
 2. Rozpoznaj format i silnik. Dla glTF lub GLB uruchom lokalny Khronos glTF Validator, jeśli jest dostępny. Zachowaj raport błędów i ostrzeżeń. Sprawdź odwołania do zewnętrznych tekstur, wymagane rozszerzenia i obsługę dekodera w grze. Nie wysyłaj prywatnych plików do walidatorów online. Dla innych formatów sprawdź raport importera docelowego silnika.
 3. W izolowanej scenie ustaw wzorzec długości. Zmierz obwiednię po zastosowaniu transformacji rodzica. Porównaj osie, kierunek przodu, punkt obrotu, normalne i znak skali. Przy geodanych sprawdź układ odniesienia oraz wysokość zera. Zapisz, które wymiary są szacunkowe.
 4. Sprawdź UV, połysk i szwy w świetle bocznym. Dla standardowego glTF sprawdź sRGB dla koloru bazowego i emisji, liniowe próbkowanie dla danych normalnych, szorstkości i metaliczności. Sprawdź z bliska i z typowej odległości gry. Nie wnioskuj o pamięci GPU z rozmiaru GLB.

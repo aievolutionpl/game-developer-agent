@@ -14,9 +14,9 @@ description: Diagnozuj przycięcia gry, skoki czasu klatki, problemy z pamięci�
 | Spadek przy wodzie | Obniż rozdzielczość odbić bez zmiany okna | czas GPU dodatkowego renderowania |
 | Tłum kosztuje nawet poza kadrem | Zatrzymaj aktualizacje AI w kopii sceny | czas skryptów i fizyki na CPU |
 | Skok przy wjeździe do miasta | Powtórz tę samą trasę po załadowaniu | odczyt, dekompresję, kompilację shaderów i wysyłkę na GPU |
-| Długi lot nad wyspą | Zmień tylko próg LOD odległej zabudowy | liczbę trójkątów, wywołania rysowania i skoki jakości |
+| Widok całej mapy | Zmień tylko próg LOD odległej zabudowy | liczbę trójkątów, wywołania rysowania i skoki jakości |
 | Pamięć rośnie po powrocie | Powtórz cykl wejścia i wyjścia pięć razy | referencje do usuniętych obiektów, tekstury i pule |
 
-4. Wprowadź jedną odwracalną zmianę. W mieście sprawdź pomijanie zasłoniętych brył, nad morzem zacznij od odległości detalu. Nie dziel obiektów wyłącznie według materiału, jeśli jedna widoczna część wymusza renderowanie całej wyspy.
+4. Wprowadź jedną odwracalną zmianę. W mieście sprawdź pomijanie zasłoniętych brył, w otwartym terenie zacznij od odległości detalu. Nie dziel obiektów wyłącznie według materiału, jeśli jedna widoczna część wymusza renderowanie całej sceny.
 5. Zbierz co najmniej trzy pary przebiegów A/B, zmieniaj kolejność startową. Na każdy przebieg zachowaj tę samą długość trasy i pełną serię czasów klatek w ms. Porównaj mediany, P95 i najgorsze skoki. Raportuj osobno pamięć i jakość obrazu. Użyj narzędzia tools/frames.py z repozytorium, jeśli jest dostępne. Bez niego oblicz P95 przez zaokrąglenie 0,95 × liczba próbek w górę i użycie tej pozycji w posortowanej próbie, licząc od 1.
 6. Zachowaj zmianę, jeśli osiąga cel bez utraty czytelności. Jeżeli wynik mieści się w rozrzucie powtórzeń, zaznacz niepewność. Przywróć przełączniki diagnostyczne. Nie obiecuj wzrostu FPS bez danych.

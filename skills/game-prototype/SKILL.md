@@ -10,4 +10,4 @@ description: Buduj pierwszą grywalną scenę gry 2D lub 3D z krótkiego pomysł
 - Naucz czynności bez ryzyka. Powtórz ją bez podpowiedzi, potem zmień jeden warunek. Dodaj informację wizualną działającą bez dźwięku i możliwość ponownej próby.
 - Przejdź pełną pętlę dwukrotnie. Przerwij ją w połowie i wznów. Jeśli sterowanie zawodzi, napraw je przed rozszerzeniem świata. Oddaj działający projekt, sterowanie i wyniki prób.
 
-Przykład. Gracz fotografuje port. Jedno stanowisko uczy kadrowania, drugie wymaga samodzielnego znalezienia kąta. Ujęcie zza ściany nie daje punktu. Powtórzenie poprawnego zdjęcia nie podwaja nagrody.
+Przykład. Robot przechodzi przez halę. Gracz uczy się skakać nad płytką szczeliną, wybiera drogę i otwiera bramę. Sprawdź oba warianty, powrót po upadku i ponowne uruchomienie bez zachowania tymczasowych punktów.
