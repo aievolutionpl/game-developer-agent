@@ -18,6 +18,11 @@ Publikacja, płatne usługi, usuwanie plików i zmiana silnika wymagają osobnej
 
 | Objaw lub zadanie | Skill |
 |---|---|
+| Zaplanuj i koordynuj grywalny fragment, gdy zadanie łączy kilka specjalności, wymaga priorytetów lub decyzji o zakresie. | [game-director](skills/game-director/SKILL.md) |
+| Projektuj układ poziomu, trasy eksploracji, skróty i przejazdy. Diagnozuj zagubienie, ślepe zaułki i niedostępne cele. | [game-level-design](skills/game-level-design/SKILL.md) |
+| Projektuj i diagnozuj percepcję, patrol, walkę, poszukiwanie i nawigację postaci niezależnych. | [game-npc-ai](skills/game-npc-ai/SKILL.md) |
+| Ustal styl obrazu i dźwięku, hierarchię uwagi i czytelność interfejsu. Porównaj kadry przed i po. | [game-art-direction](skills/game-art-direction/SKILL.md) |
+| Uruchamiaj powtarzalne testy gier webowych, Godot, Unity i Unreal. Sprawdzaj raporty oraz regresje. | [game-autoplay](skills/game-autoplay/SKILL.md) |
 | Nie ma jeszcze gry albo nie wiadomo, co zbudować najpierw | [game-prototype](skills/game-prototype/SKILL.md) |
 | Gra działa, ale nudzi, myli lub męczy | [game-experience](skills/game-experience/SKILL.md) |
 | Trzeba napisać lub naprawić konkretną regułę, np. skok, cios, serię, kamerę, zapis | [game-mechanics](skills/game-mechanics/SKILL.md) |

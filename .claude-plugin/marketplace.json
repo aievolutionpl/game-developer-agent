@@ -6,13 +6,13 @@
     {
       "name": "game-developer",
       "source": "./en",
-      "description": "English. Six skills for building, fixing and testing games, with mechanics code, free 3D assets and browser playtests.",
+      "description": "English. 11 skills and 300 techniques for building, fixing and testing games, with mechanics code, free 3D assets and browser playtests.",
       "category": "development"
     },
     {
       "name": "game-developer-pl",
       "source": "./",
-      "description": "Po polsku. Sześć skilli do budowania, poprawiania i testowania gier, z kodem mechanik, darmowymi assetami 3D i graniem w przeglądarce.",
+      "description": "Po polsku. 11 skilli i 300 technik do budowania, poprawiania i testowania gier, z kodem mechanik, darmowymi assetami 3D i graniem w przeglądarce.",
       "category": "development"
     }
   ]

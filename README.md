@@ -11,7 +11,7 @@
 
 Piękny zwiastun nie uratuje skoku, który nie działa. Ten zestaw uczy agenta AI tego, co gracze czują w palcach: kiedy wybaczyć błąd, jak zadać cios i dlaczego chce się spróbować znowu.
 
-**6 skilli**　·　**przetestowany kod mechanik**　·　**grywalny poziom**　·　**6 światów na start**
+**300 technik**　·　**11 skilli**　·　**przetestowany kod mechanik**　·　**grywalny poziom**　·　**6 światów na start**
 
 [**Zainstaluj**](#instalacja)　 ·　 [**Zagraj w demo**](#zagraj-w-demo)　 ·　 [**Sześć światów**](#jaką-grę-zrobisz)　 ·　 [**Wybierz skill**](#który-skill)　 ·　 [**Wersja do czatu**](portable/game-experience.md)
 
@@ -57,9 +57,26 @@ To, co odróżnia świetną grę od ładnej, trwa jedną dziesiątą sekundy. W 
 
 Nagrania powstały automatycznie z [działającego demo](demo/index.html). Test pilnuje, żeby każda gra z napisem OFF zawodziła, a każda z ON przechodziła.
 
+## Jedna misja, pięć nowych skilli
+
+> Użyj Game Director. Zaprojektuj ucieczkę z nocnego portu. Gracz może skrócić drogę przez oświetlony pomost lub po cichu obejść magazyn. Strażnik ma zgubić trop za ścianą. Pokaż, jak sprawdzić obie trasy bez minimapy.
+
+**Level Design** ustala widoczność wyjścia. **NPC AI** sprawdza, co widzi strażnik. **Art Direction** oddziela światło celu od dekoracji. **AutoPlay** uruchamia przygotowane testy. To przykładowy brief. Gotowe próby poniżej dotyczą Fabryki i bramy.
+
+[Integracje i wymagania](skills/game-autoplay/SKILL.md) · [Game Director](skills/game-director/SKILL.md)
+
+| Web · Node 22+ · Chromium | Godot 4 · headless | Unity · Test Framework | Unreal · Automation |
+|---|---|---|---|
+| Demo i zrzuty | Test bramy | Własne testy, adapter sprawdzony na XML | Własne testy, adapter sprawdzony na JSON |
+
+```bash
+python3 skills/game-autoplay/scripts/run.py web . --page demo/ --plan demo/plan.json --out playtest/factory
+python3 skills/game-autoplay/scripts/run.py godot examples/godot --out playtest/gate
+```
+
 ## Instalacja
 
-**Claude Code**, jedno polecenie w oknie rozmowy. Dostajesz wszystkie sześć skilli.
+**Claude Code**, jedno polecenie w oknie rozmowy. Dostajesz wszystkie 11 skilli.
 
 ```text
 /plugin install game-developer-pl --marketplace aievolutionpl/game-developer-agent
@@ -111,6 +128,11 @@ Dobra odpowiedź rozróżni te dwa przypadki i pokaże, że jedno naciśnięcie 
 
 | Mówisz | Skill | Dostajesz |
 |---|---|---|
+| „Zaplanuj pierwszą grywalną misję” | [game-director](skills/game-director/SKILL.md) | Plan prac, zależności i warunki odbioru |
+| „Gracz nie wie, którędy wrócić” | [game-level-design](skills/game-level-design/SKILL.md) | Plan tras i test przejścia |
+| „Strażnik widzi mnie przez ścianę” | [game-npc-ai](skills/game-npc-ai/SKILL.md) | Stany, reakcje i przypadki graniczne |
+| „Neony zasłaniają wyjście” | [game-art-direction](skills/game-art-direction/SKILL.md) | Paleta, kadry kontrolne i dostępność |
+| „Powtórz test i zapisz wynik” | [game-autoplay](skills/game-autoplay/SKILL.md) | Uruchomienie prób i raport JSON |
 | „Mam pomysł na grę, od czego zacząć?” | [game-prototype](skills/game-prototype/SKILL.md) | jedną grywalną scenę z decyzją i ponowną próbą |
 | „Gra działa, ale nudzi” | [game-experience](skills/game-experience/SKILL.md) | diagnozę, trzy pomysły i test, który może je obalić |
 | „Napisz porządny skok, cios albo combo” | [game-mechanics](skills/game-mechanics/SKILL.md) | sprawdzony kod z ustawionymi granicami czasu |
@@ -240,7 +262,7 @@ if (r.cut && player.vy < 0) player.vy *= jump.cutFactor;
 > [!NOTE]
 > Zestaw i demo mają testy automatyczne. Klasa C# dla Unity jest skompilowana i sprawdzona poza silnikiem. Kod dla Godota i podłączenia w silnikach nie były jeszcze uruchamiane, o czym mówi status przy każdym porcie.
 
-## Biblioteka technik
+## Biblioteka technik · 300 technik i 8 osobnych procedur
 
 | Katalog | Pomoże, gdy chcesz |
 |---|---|
@@ -249,6 +271,16 @@ if (r.cut && player.vy < 0) player.vy *= jump.cutFactor;
 | [20 zasad walki](skills/game-experience/references/combat.md) | uczynić starcie czytelnym |
 | [20 zasad progresji](skills/game-experience/references/progression.md) | zachęcić do powrotu bez presji |
 | [20 technik realizmu 3D](skills/game-experience/references/realizm-3d.md) | poprawić światło, materiały i skalę |
+| [20 · Ekonomia](skills/game-director/references/economy.md) | Game Director |
+| [20 · Misje i narracja](skills/game-director/references/quests.md) | Game Director |
+| [20 · Otwarty świat](skills/game-level-design/references/world.md) | Level Design |
+| [20 · Projekt poziomu](skills/game-level-design/references/layout.md) | Level Design |
+| [20 · Pojazdy](skills/game-level-design/references/vehicles.md) | Level Design |
+| [20 · Decyzje NPC](skills/game-npc-ai/references/behavior.md) | NPC AI |
+| [20 · Kamera](skills/game-art-direction/references/camera.md) | Art Direction |
+| [20 · Efekty i światło](skills/game-art-direction/references/lighting.md) | Art Direction |
+| [20 · Dźwięk](skills/game-art-direction/references/audio.md) | Art Direction |
+| [20 · Interfejs i dostępność](skills/game-art-direction/references/access.md) | Art Direction |
 | [8 procedur pracy](skills/game-experience/references/iteration.md) | przejść od szkicu do prezentacji |
 
 <details>

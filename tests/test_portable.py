@@ -90,6 +90,8 @@ class LanguageTests(unittest.TestCase):
     def test_same_code_in_both_languages(self):
         from tools.portable import ROOTS
         for path in ROOTS['pl'].glob('*/scripts/*'):
+            if not path.is_file():
+                continue
             twin = ROOTS['en'] / path.relative_to(ROOTS['pl'])
             self.assertEqual(path.read_bytes(), twin.read_bytes(), f'Copy {path.name} to {twin}')
 

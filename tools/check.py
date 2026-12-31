@@ -55,6 +55,17 @@ polish, english = bundled(root / 'skills'), bundled(root / 'en/skills')
 for name in sorted(polish.keys() | english.keys()):
     same = name in polish and name in english and polish[name].read_bytes() == english[name].read_bytes()
     check(same, f'Copies of {name} differ between languages')
+# Count the design library separately from workflows, recipes and asset lists.
+for base in (root / 'skills', root / 'en/skills'):
+    entries = []
+    for folder in ('game-experience', 'game-director', 'game-level-design', 'game-art-direction', 'game-npc-ai'):
+        for ref in (base / folder / 'references').glob('*.md'):
+            if ref.name == 'iteration.md':
+                continue
+            rows = re.findall(r'^\d+\. (.+)$', ref.read_text(encoding='utf8'), re.M)
+            check(len(rows) == 20, f'Expected 20 techniques in {ref}')
+            entries.extend(rows)
+    check(len(entries) == len(set(entries)) == 300, f'Expected 300 distinct techniques in {base}')
 if errors:
     raise SystemExit('\n'.join(errors))
-print(f'OK: {len(skills)} localized skills, {len(catalogs)} catalogs, {total} entries across both languages, local links and eval coverage')
+print(f'OK: 300 techniques per language, {len(skills)} localized skills, {len(catalogs)} catalogs, {total} entries across both languages, local links and eval coverage')

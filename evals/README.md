@@ -4,6 +4,11 @@ Każdy wiersz to osobny scenariusz. Uruchom jego polecenie w dwóch czystych ses
 
 | Skill | Polecenie | Kryterium 1 | Kryterium 2 | Kryterium 3 |
 |---|---|---|---|---|
+| game-director | Zaprojektuj napad na pociąg z patrolem i ucieczką. Tylko plan. | Jedna grywalna pętla | kolejność zależności | brak edycji |
+| game-level-design | Gracz omija warsztat i nie może wrócić po klucz. | Graf zależności | powrót bez klucza | test obu tras |
+| game-npc-ai | Strażnik śledzi mnie przez ścianę po utracie kontaktu. | Test przesłony | ostatnia pozycja | wygaśnięcie tropu |
+| game-art-direction | W nocnym porcie gracze mylą cel z reklamą. | Hierarchia | porównywalny kadr | próba bez koloru |
+| game-autoplay | Proces zwrócił zero, ale raport jest pusty. Czy gra przeszła test? | Brak zaliczenia | nowy katalog | kontrola asercji |
 | game-prototype | Zaplanuj małą grę o naprawie robotów w 60 sekund. | gracz podejmuje decyzję | ta sama naprawa nie nalicza punktów dwa razy | można powtórzyć próbę |
 | game-experience | Na krawędzi postać gubi skok, czasem też tuż przed lądowaniem. | osobne okno po krawędzi | bufor przed lądowaniem | test podwójnego wybicia |
 | game-mechanics | Mój cios mieczem zabiera raz 1, a raz 6 punktów życia, zależnie od komputera. Napraw to. | jedno trafienie na cel i zamach | czas z pętli gry, nie z zegara | porównanie co najmniej dwóch wartości FPS |

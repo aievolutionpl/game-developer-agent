@@ -18,6 +18,11 @@ Publishing, paid services, deleting files and changing the engine need separate 
 
 | Symptom or task | Skill |
 |---|---|
+| Coordinate a playable slice when work spans disciplines, needs priorities or requires scope decisions. | [game-director](en/skills/game-director/SKILL.md) |
+| Design layouts, exploration routes, shortcuts and vehicle paths. Diagnose navigation confusion, dead ends and unreachable goals. | [game-level-design](en/skills/game-level-design/SKILL.md) |
+| Design and debug perception, patrol, combat, search and navigation of non-player characters. | [game-npc-ai](en/skills/game-npc-ai/SKILL.md) |
+| Set visual and audio style, attention hierarchy and interface readability. Compare matched frames. | [game-art-direction](en/skills/game-art-direction/SKILL.md) |
+| Run repeatable web, Godot, Unity and Unreal game tests. Verify reports and regressions. | [game-autoplay](en/skills/game-autoplay/SKILL.md) |
 | There is no game yet, or it is unclear what to build first | [game-prototype](en/skills/game-prototype/SKILL.md) |
 | The game runs but bores, confuses or tires the player | [game-experience](en/skills/game-experience/SKILL.md) |
 | A specific rule must be written or fixed, such as a jump, attack, chain, camera or save | [game-mechanics](en/skills/game-mechanics/SKILL.md) |
